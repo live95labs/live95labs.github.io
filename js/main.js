@@ -584,10 +584,10 @@ document.querySelectorAll('.tok-btn').forEach((btn) => {
 // 7. INTERACTIVE SCOPE & INVESTMENT ESTIMATOR
 // ============================================================================
 const estState = {
-  type: { label: 'Flagship Landing Page', price: 4500, weeks: 2, val: 'landing' },
+  type: { label: 'Flagship Landing Page', price: 2250, weeks: 2, val: 'landing' },
   tier: { label: 'Win9x / Kinetic Editorial', mult: 1.25, extraWeeks: 1, val: 'kinetic' },
   speed: { label: 'Standard Sprint', mult: 1, speedMult: 1, val: 'standard' },
-  addons: new Map([['Design System & Tokens', { price: 1800, weeks: 1 }]]),
+  addons: new Map([['Design System & Tokens', { price: 900, weeks: 1 }]]),
 };
 
 let latestScopeSummary = '';
