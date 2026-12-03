@@ -181,11 +181,12 @@ body {
 .hud-links a {
   text-decoration: none;
   color: var(--text-dim);
-  padding: 0 18px;
+  padding: 0 14px;
   display: flex;
   align-items: center;
   border-right: 1px solid var(--line);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
   transition: background 0.16s, color 0.16s;
 }
 .hud-links a:hover,
@@ -1214,6 +1215,133 @@ section {
 .proc-step p { font-size: 0.84rem; color: var(--text-dim); }
 
 /* ==========================================================================
+   04 // SERVICES CATALOG (MODULAR 5-PILLAR SWISS × WIN9X DIRECTORY)
+   ========================================================================== */
+.services-section {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(0, 245, 212, 0.08), transparent 46%),
+    radial-gradient(circle at 88% 80%, rgba(255, 60, 172, 0.08), transparent 48%),
+    var(--bg);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  background: var(--bg-elev);
+}
+.service-card {
+  position: relative;
+  grid-column: span 2;
+  padding: 26px 24px 22px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  overflow: hidden;
+  transition: background 0.2s;
+}
+.service-card.wide {
+  grid-column: span 3;
+}
+.service-card:nth-child(2),
+.service-card:nth-child(5) {
+  border-right: none;
+}
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 245, 212, 0.11), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.28s;
+  pointer-events: none;
+}
+.service-card:hover::before { opacity: 1; }
+.service-card:hover { background: rgba(0, 128, 128, 0.12); }
+
+.srv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+.srv-num {
+  font-weight: 700;
+  color: var(--pink);
+  letter-spacing: 0.1em;
+}
+.srv-code {
+  padding: 3px 7px;
+  border: 1px solid var(--line-strong);
+  color: var(--cyan);
+  background: rgba(4, 19, 21, 0.72);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.service-card h3 {
+  font-size: 1.24rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+.service-card p {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+.srv-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.srv-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.services-cta-bar {
+  padding: 20px 24px;
+  background: rgba(3, 14, 16, 0.94);
+  border-top: 2px solid var(--line-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.services-cta-copy strong {
+  display: block;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+.services-cta-copy span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+.services-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
    04 // INTERACTIVE SCOPE CONFIGURATOR (NEO-WIN9X HARDWARE WINDOW)
    ========================================================================== */
 .estimator-section {
@@ -1560,6 +1688,10 @@ footer {
   .style-tab:nth-child(3n) { border-right: 1px solid var(--line); }
   .style-tab:nth-child(2n) { border-right: none; }
   .span-7, .span-6, .span-5 { grid-column: span 12; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .service-card, .service-card.wide { grid-column: span 1; border-right: 1px solid var(--line); }
+  .service-card:nth-child(2n) { border-right: none; }
+  .service-card:last-child { grid-column: span 2; border-right: none; }
   .agency-body { grid-template-columns: 1fr; }
   .process-strip { grid-template-columns: repeat(2, 1fr); }
   .proc-step { border-bottom: 1px solid var(--line); }
@@ -1579,8 +1711,8 @@ footer {
   .nav-cta { padding: 0 12px; font-size: 0.66rem; white-space: nowrap; }
   .hero-meta-bar { grid-template-columns: 1fr; }
   .hero-meta-bar > div { border-right: none; border-bottom: 1px solid var(--line); }
-  .style-rail, .process-strip, .choice-grid, .choice-grid.cols-3, .form-grid, .pass-meta { grid-template-columns: 1fr; }
-  .style-tab { border-right: none !important; }
+  .style-rail, .process-strip, .choice-grid, .choice-grid.cols-3, .form-grid, .pass-meta, .services-grid { grid-template-columns: 1fr; }
+  .style-tab, .service-card, .service-card.wide, .service-card:last-child { grid-column: span 1; border-right: none !important; }
   .cap-badge-strip { grid-template-columns: repeat(2, 1fr); }
   .swiss-row { grid-template-columns: 38px 1fr auto; }
   .swiss-row > div { padding: 11px 9px; }

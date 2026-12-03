@@ -53,6 +53,52 @@ const LIVE95_BUILDS = [
 ];
 
 // ============================================================================
+// 0B. LIVE95LABS SERVICES CATALOG (MODULAR 5-PILLAR PAYLOAD)
+// ============================================================================
+const SERVICES_CATALOG = [
+  {
+    id: '01',
+    code: 'WEB // SEO',
+    title: 'Web Design, Branding & SEO',
+    desc: 'Custom small-business sites, logo modernization, and GA4/Search Console performance tracking.',
+    tags: ['Custom Sites', 'Logo Modernization', 'GA4 + GSC'],
+    wide: true,
+  },
+  {
+    id: '02',
+    code: 'AI // AUTO',
+    title: 'AI & Automation Workflows',
+    desc: 'Custom AI agents, automated content/deck pipelines, and privacy-first local LLM setups.',
+    tags: ['AI Agents', 'Deck Pipelines', 'Local LLMs'],
+    wide: true,
+  },
+  {
+    id: '03',
+    code: 'ANDROID // KT',
+    title: 'Custom Android Development',
+    desc: 'Lightweight, offline-first Kotlin apps and widgets built with Security by Design.',
+    tags: ['Kotlin', 'Offline-First', 'Widgets'],
+    wide: false,
+  },
+  {
+    id: '04',
+    code: 'CREATOR // LAB',
+    title: 'Creator Growth & Monetization',
+    desc: 'YouTube strategy, Stan Store builds, product launches, and community growth.',
+    tags: ['YouTube', 'Stan Store', 'Launches'],
+    wide: false,
+  },
+  {
+    id: '05',
+    code: 'SEC // AUDIT',
+    title: 'Security & Tech Consulting',
+    desc: 'Basic wireless/security auditing, architecture reviews, and technical workshops.',
+    tags: ['Security Audits', 'Arch Reviews', 'Workshops'],
+    wide: false,
+  },
+];
+
+// ============================================================================
 // 1. WEBGL HERO (WIN9X TEAL × VAPORWAVE) & STUDIO METADATA
 // ============================================================================
 const heroCanvas = document.getElementById('hero-canvas');
@@ -153,7 +199,7 @@ function loadBuildIntoConsole(build) {
 // ============================================================================
 const progressFill = document.getElementById('scroll-progress');
 const navLinks = [...document.querySelectorAll('.hud-links a')];
-const sections = ['win9x', 'matrix', 'capabilities', 'estimator', 'discovery']
+const sections = ['win9x', 'matrix', 'capabilities', 'services', 'estimator', 'discovery']
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
@@ -784,6 +830,45 @@ if (agencyCtaBtn) {
   agencyCtaBtn.addEventListener('click', () => {
     selectArchitectureCard('retainer');
     attachScopeAndScroll(latestScopeSummary);
+  });
+}
+
+// ============================================================================
+// 7B. RENDER LIVE95LABS SERVICES CATALOG (5 CORE PILLARS)
+// ============================================================================
+const servicesGrid = document.getElementById('services-grid');
+if (servicesGrid) {
+  SERVICES_CATALOG.forEach((srv) => {
+    const card = document.createElement('article');
+    card.className = 'service-card' + (srv.wide ? ' wide' : '');
+    card.innerHTML = `
+      <div>
+        <div class="srv-head">
+          <span class="srv-num">${srv.id} // PILLAR</span>
+          <span class="srv-code">${srv.code}</span>
+        </div>
+        <h3>${srv.title}</h3>
+        <p>${srv.desc}</p>
+      </div>
+      <div class="srv-foot">
+        <div class="srv-tags">
+          ${srv.tags.map((t) => `<span class="stack-tag">${t}</span>`).join('')}
+        </div>
+        <button class="tool-btn" type="button" data-inquire-service="${srv.title}">INQUIRE →</button>
+      </div>
+    `;
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+    servicesGrid.appendChild(card);
+  });
+
+  servicesGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-inquire-service]');
+    if (!btn) return;
+    attachScopeAndScroll(`Service Inquiry: ${btn.dataset.inquireService}`);
   });
 }
 
