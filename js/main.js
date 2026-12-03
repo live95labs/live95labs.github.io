@@ -199,7 +199,7 @@ function loadBuildIntoConsole(build) {
 // ============================================================================
 const progressFill = document.getElementById('scroll-progress');
 const navLinks = [...document.querySelectorAll('.hud-links a')];
-const sections = ['win9x', 'matrix', 'capabilities', 'services', 'estimator', 'discovery']
+const sections = ['matrix', 'win9x', 'capabilities', 'services', 'estimator', 'discovery']
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
