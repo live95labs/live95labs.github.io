@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROTOCOL 95 // A Live95Labs Web Design Studio</title>
+  <meta name="description" content="PROTOCOL 95 by Live95Labs — Bespoke web architecture rooted in Windows 9x UI craft, Swiss brutalist precision, and vaporwave WebGL motion." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body>
+  <!-- Scroll Progress Rail -->
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scroll-progress"></div>
+  </div>
+
+  <!-- Architectural Crosshair Cursor -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span id="cursor-label">OPEN</span></div>
+
+  <!-- Full-Width Swiss Brutalist × Win9x Top Utility Bar -->
+  <header class="hud-nav" role="banner">
+    <a href="#hero" class="brand-mark" data-cursor="TOP">
+      <span class="brand-prism" aria-hidden="true"></span>
+      <span class="brand-name">PROTOCOL 95</span>
+      <span class="brand-ver">LIVE95LABS</span>
+    </a>
+
+    <nav class="hud-links" aria-label="Primary navigation">
+      <a href="#win9x" data-nav="win9x">01. WIN9X BUILDS</a>
+      <a href="#matrix" data-nav="matrix">02. LIVE MATRIX</a>
+      <a href="#capabilities" data-nav="capabilities">03. SYSTEMS</a>
+      <a href="#estimator" data-nav="estimator">04. SCOPE</a>
+      <a href="#discovery" data-nav="discovery">05. DISCOVERY</a>
+    </nav>
+
+    <div class="hud-clock" aria-label="Studio clock">
+      <span class="live-dot"></span>
+      <span id="studio-clock">00:00:00 UTC</span>
+    </div>
+
+    <button class="audio-toggle" id="audio-toggle" type="button" aria-pressed="false" title="Toggle synthesized UI sound">
+      <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span id="audio-label">SFX: OFF</span>
+    </button>
+
+    <a href="#discovery" class="nav-cta" data-cursor="BOOK">BOOK CALL →</a>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         01 // HERO — Win9x Teal × Vaporwave GLSL Shader + Swiss Grid + Win9x Deck
+         ==================================================================== -->
+    <section class="hero" id="hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-meta-bar">
+          <div><span class="live-dot"></span><span style="color:var(--cyan);">A LIVE95LABS WEB STUDIO</span></div>
+          <div style="color:var(--text-dim);">WINDOWS 9X UI HERITAGE // SWISS STRUCTURAL DESIGN // ZERO TEMPLATES</div>
+          <div style="color:var(--pink); font-weight:700;">2 SLOTS OPEN</div>
+        </div>
+
+        <div class="hero-layout">
+          <div>
+            <h1 class="hero-title">
+              WINDOWS 9X CRAFT.<br />
+              <span class="hl-teal">MODERN WEB</span><br />
+              ARCHITECTURE.
+            </h1>
+            <p class="hero-sub">
+              <strong>PROTOCOL 95</strong> is the bespoke web design studio of <strong>Live95Labs</strong>. Born from obsessive Windows 9x interface engineering and Swiss brutalist clarity, we design custom websites across five distinct visual worlds—engineered from scratch, never from templates.
+            </p>
+            <div class="hero-actions">
+              <a href="#discovery" class="btn-primary" data-cursor="BOOK">BOOK DISCOVERY CALL →</a>
+              <a href="#matrix" class="btn-secondary" data-cursor="PLAY">LAUNCH LIVE MATRIX ↓</a>
+            </div>
+          </div>
+
+          <!-- Hero Right: Signature Live95Labs Win9x Flagship Window (Brand First!) -->
+          <aside class="win-frame" aria-label="Live95Labs Windows 9x UI Builds">
+            <div class="win-bar">
+              <span class="win-bar-title">■ C:\LIVE95LABS\WIN9X_BUILDS.EXE</span>
+              <span class="win-bar-controls" aria-hidden="true">
+                <span class="win-glyph">_</span>
+                <span class="win-glyph">□</span>
+                <span class="win-glyph">×</span>
+              </span>
+            </div>
+
+            <div class="win9x-hero-list" id="hero-win9x-list">
+              <!-- Populated from LIVE95_BUILDS in js/main.js -->
+            </div>
+
+            <div class="win9x-preview-foot">
+              <span class="win9x-foot-desc" id="hero-win9x-desc">
+                Select any Live95Labs Win9x build above or launch the interactive desktop sandbox.
+              </span>
+              <div style="display:flex; gap:8px;">
+                <button class="tool-btn active" id="hero-launch-win9x" type="button" data-cursor="LAUNCH">LAUNCH SANDBOX →</button>
+                <a class="tool-btn" href="https://github.com/live95labs" target="_blank" rel="noopener">GITHUB ↗</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Swiss Kinetic Ticker Tape -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        LIVE95LABS // PROTOCOL 95 <b>■</b> WINDOWS 9X UI ENGINEERING <b>■</b> SWISS BRUTALISM <b>■</b> CYBERPUNK HUD <b>■</b> QUIET LUXURY <b>■</b> NEOBRUTALIST POP <b>■</b> ZERO TEMPLATES <b>■</b> HOSTED ON LIVE95LABS.GITHUB.IO <b>■</b>&nbsp;
+        LIVE95LABS // PROTOCOL 95 <b>■</b> WINDOWS 9X UI ENGINEERING <b>■</b> SWISS BRUTALISM <b>■</b> CYBERPUNK HUD <b>■</b> QUIET LUXURY <b>■</b> NEOBRUTALIST POP <b>■</b> ZERO TEMPLATES <b>■</b> HOSTED ON LIVE95LABS.GITHUB.IO <b>■</b>&nbsp;
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         01B // LIVE95LABS WIN9X UI ARCHIVE — SWISS TABULAR DIRECTORY
+         ==================================================================== -->
+    <section class="win9x-section" id="win9x">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="kicker">01 // LIVE95LABS SIGNATURE HERITAGE</div>
+            <h2 class="section-title">Our Windows 9x UI builds<br />lead the studio.</h2>
+          </div>
+          <p class="section-lead">
+            Before we design for any aesthetic, Live95Labs is known for tactile, zero-bloat Windows 9x interface engineering. Inspect our flagship builds below or load them straight into the live console.
+          </p>
+        </div>
+
+        <div class="swiss-index reveal" id="win9x-index">
+          <div class="swiss-row head">
+            <div>NO.</div>
+            <div>BUILD // MODULE</div>
+            <div>ARCHITECTURE &amp; FUNCTION</div>
+            <div>STACK</div>
+            <div>ACTION</div>
+          </div>
+          <!-- Rows populated cleanly from LIVE95_BUILDS in js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         02 // THE LIVING STYLE MATRIX — 5 ISOLATED LIVE SANDBOXES
+         ==================================================================== -->
+    <section class="matrix-section" id="matrix">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="kicker">02 // THE LIVING STYLE MATRIX</div>
+            <h2 class="section-title">Test-drive five live worlds.<br />Zero static mockups.</h2>
+          </div>
+          <p class="section-lead">
+            Starting with our signature Live95Labs Win9x OS build and expanding across Swiss Brutalism, Cyberpunk HUD, Quiet Luxury, and Neobrutalism—every viewport below is live and interactive.
+          </p>
+        </div>
+
+        <!-- 5 Aesthetic Reality Tabs -->
+        <div class="style-rail reveal" role="tablist" aria-label="Choose live mini-site aesthetic">
+          <button class="style-tab active" role="tab" aria-selected="true" data-demo="lyricslive" style="--tab-color:#00f5d4;" data-cursor="LOAD">
+            <div class="st-top">
+              <span class="st-idx">01 // SHIPPED LIVE</span>
+              <span class="st-dots"><i style="background:#000080"></i><i style="background:#008080"></i><i style="background:#c0c0c0"></i></span>
+            </div>
+            <div class="st-title">LYRICSLIVE!-95</div>
+            <div class="st-sub">Live published Win95 Android lyrics widget by Live95Labs</div>
+          </button>
+
+          <button class="style-tab" role="tab" aria-selected="false" data-demo="swiss" style="--tab-color:#ff3b00;" data-cursor="LOAD">
+            <div class="st-top">
+              <span class="st-idx">02 // SWISS GRID</span>
+              <span class="st-dots"><i style="background:#f2f1ec"></i><i style="background:#0d0d0d"></i><i style="background:#ff3b00"></i></span>
+            </div>
+            <div class="st-title">KUNSTHALLE 09</div>
+            <div class="st-sub">Swiss brutalism, exposed grid &amp; polarity invert</div>
+          </button>
+
+          <button class="style-tab" role="tab" aria-selected="false" data-demo="cyberpunk" style="--tab-color:#00f0ff;" data-cursor="LOAD">
+            <div class="st-top">
+              <span class="st-idx">03 // CYBER HUD</span>
+              <span class="st-dots"><i style="background:#04060d"></i><i style="background:#00f0ff"></i><i style="background:#ff007a"></i></span>
+            </div>
+            <div class="st-title">NEURALIS AERO-X</div>
+            <div class="st-sub">Neon glassmorphism, live radar canvas &amp; terminal</div>
+          </button>
+
+          <button class="style-tab" role="tab" aria-selected="false" data-demo="luxury" style="--tab-color:#d4b175;" data-cursor="LOAD">
+            <div class="st-top">
+              <span class="st-idx">04 // LUXURY</span>
+              <span class="st-dots"><i style="background:#f6f3ed"></i><i style="background:#a98752"></i><i style="background:#181614"></i></span>
+            </div>
+            <div class="st-title">MAISON VÉLA</div>
+            <div class="st-sub">Editorial serif restraint &amp; live mechanical watch</div>
+          </button>
+
+          <button class="style-tab" role="tab" aria-selected="false" data-demo="neobrutalist" style="--tab-color:#ffe600;" data-cursor="LOAD">
+            <div class="st-top">
+              <span class="st-idx">05 // POP PLAY</span>
+              <span class="st-dots"><i style="background:#ffe600"></i><i style="background:#ff5470"></i><i style="background:#7f5af0"></i></span>
+            </div>
+            <div class="st-title">JUICY.POP LAB</div>
+            <div class="st-sub">3px borders, bouncy physics &amp; sticker confetti</div>
+          </button>
+        </div>
+
+        <!-- Neo-Win9x Studio Viewport Console -->
+        <div class="matrix-console reveal" id="matrix-console">
+          <div class="console-bar">
+            <div class="console-left">
+              <div class="url-bar">
+                <span class="url-live">● LIVE</span>
+                <span id="console-url">https://live95labs.github.io/lyricslive95-widget/</span>
+              </div>
+            </div>
+
+            <div class="console-controls">
+              <div class="vp-group" role="group" aria-label="Viewport width">
+                <button class="vp-btn active" data-vp="desktop">DESKTOP</button>
+                <button class="vp-btn" data-vp="tablet">TABLET</button>
+                <button class="vp-btn" data-vp="mobile">MOBILE</button>
+              </div>
+              <button class="tool-btn" id="inspect-btn" type="button">INSPECT DNA</button>
+              <button class="tool-btn" id="fullscreen-btn" type="button">EXPAND</button>
+              <a class="tool-btn" id="open-tab-link" href="https://live95labs.github.io/lyricslive95-widget/" target="_blank" rel="noopener">OPEN TAB ↗</a>
+            </div>
+          </div>
+
+          <div class="console-body" id="console-body">
+            <div class="console-stage" id="console-stage" data-vp="desktop">
+              <div class="iframe-shell">
+                <iframe
+                  id="demo-frame"
+                  src="https://live95labs.github.io/lyricslive95-widget/"
+                  title="Interactive Live Mini-Site Sandbox"
+                  loading="eager"
+                ></iframe>
+              </div>
+            </div>
+
+            <!-- Design DNA Inspector Drawer -->
+            <aside class="dna-drawer" id="dna-drawer" aria-label="Design system DNA">
+              <div class="dna-section">
+                <div class="dna-label">AESTHETIC DIRECTION</div>
+                <div class="dna-kv">
+                  <strong id="dna-name">LIVE95LABS // WIN9X OS DECK</strong>
+                  <span id="dna-desc">Authentic Windows 95 beveled chrome fused with modern responsive layouts and vaporwave desktop shaders.</span>
+                </div>
+              </div>
+              <div class="dna-section">
+                <div class="dna-label">COLOR TOKENS (CLICK TO COPY)</div>
+                <div class="dna-swatches" id="dna-swatches"></div>
+              </div>
+              <div class="dna-section">
+                <div class="dna-label">TYPOGRAPHY STACK</div>
+                <div class="dna-kv" id="dna-fonts"></div>
+              </div>
+              <div class="dna-section">
+                <div class="dna-label">IDEAL FOR</div>
+                <div class="dna-kv" id="dna-fit"></div>
+              </div>
+              <button class="btn-primary" id="dna-use-style" type="button" style="width:100%;">
+                BUILD IN THIS STYLE →
+              </button>
+            </aside>
+          </div>
+
+          <div class="console-footer">
+            <span class="event-feed" id="event-feed">
+              ● SANDBOX READY — DRAG WINDOWS, CLICK START &amp; INTERACT INSIDE
+            </span>
+            <span id="viewport-readout">VIEWPORT: 100% FLUID · ISOLATED RUNTIME</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03 // STUDIO CAPABILITIES — EXPOSED SWISS ARCHITECTURAL GRID
+         ==================================================================== -->
+    <section class="capabilities-section" id="capabilities">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="kicker">03 // SYSTEMS &amp; CAPABILITIES</div>
+            <h2 class="section-title">Strict grid discipline.<br />Unmistakable engineering.</h2>
+          </div>
+          <p class="section-lead">
+            Every site we ship combines disciplined typography, custom interactive choreography, and zero-bloat architecture engineered to convert attention into booked calls.
+          </p>
+        </div>
+
+        <div class="bento-grid reveal">
+          <article class="bento-card span-7">
+            <div>
+              <div class="bento-idx">01 // BESPOKE DESIGN SYSTEMS &amp; WIN9X CRAFT</div>
+              <h3>Custom UI Languages</h3>
+              <p>
+                Whether you want iconic Windows 9x tactile ergonomics, stark Swiss editorial precision, or modern luxury minimalism, we build your token architecture and component system from first principles.
+              </p>
+            </div>
+            <div class="micro-viz">
+              <div class="token-preview">
+                <span style="font-family:var(--font-mono); font-size:0.66rem; color:var(--text-muted);">LIVE TOKEN MORPH:</span>
+                <div class="token-pill-group">
+                  <button class="tok-btn active" data-tok="win9x">WIN9X</button>
+                  <button class="tok-btn" data-tok="swiss">SWISS</button>
+                  <button class="tok-btn" data-tok="cyber">CYBER</button>
+                  <button class="tok-btn" data-tok="lux">LUXURY</button>
+                  <button class="tok-btn" data-tok="neo">NEO</button>
+                </div>
+              </div>
+              <div class="token-sample-card" id="token-sample" style="background:#c0c0c0; border:2px solid #fff; color:#111; box-shadow:inset -1px -1px 0 #808080, 4px 4px 0 #000;">
+                <div>
+                  <div id="ts-title" style="font-weight:700; font-size:0.92rem;">Adaptive Component Surface</div>
+                  <div id="ts-sub" style="font-size:0.74rem; opacity:0.8;">Borders, bevels, palette &amp; elevation switch instantaneously</div>
+                </div>
+                <span id="ts-badge" style="font-family:var(--font-mono); font-size:0.66rem; padding:5px 10px; background:#008080; color:#fff; font-weight:700;">WIN9X UI</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card span-5">
+            <div>
+              <div class="bento-idx">02 // WEBGL SHADERS &amp; MOTION</div>
+              <h3>60fps Living Backgrounds</h3>
+              <p>
+                Custom GLSL topographic shaders, responsive vaporwave color engines, and crisp micro-interactions that stay lightweight and never distract from your message.
+              </p>
+            </div>
+            <div class="micro-viz">
+              <div class="wave-bars" id="wave-bars" aria-hidden="true"></div>
+              <div style="display:flex; justify-content:space-between; margin-top:10px; font-family:var(--font-mono); font-size:0.64rem; color:var(--text-muted);">
+                <span>GLSL FRAGMENT PIPELINE</span>
+                <span style="color:var(--cyan);">60 FPS LOCK</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card span-5">
+            <div>
+              <div class="bento-idx">03 // FULL-STACK SPEED</div>
+              <h3>Instant Load Velocity</h3>
+              <p>
+                Clean semantic HTML, modular JS/TypeScript, Next.js or static edge hosting on GitHub Pages, Vercel, or Cloudflare with zero dependency bloat.
+              </p>
+            </div>
+            <div class="micro-viz">
+              <div class="score-row">
+                <div><div class="score-ring" data-score="100"></div><div class="score-lbl">PERF</div></div>
+                <div><div class="score-ring" data-score="100"></div><div class="score-lbl">ACCESS</div></div>
+                <div><div class="score-ring" data-score="100"></div><div class="score-lbl">BEST PR.</div></div>
+                <div><div class="score-ring" data-score="100"></div><div class="score-lbl">SEO</div></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card span-7">
+            <div>
+              <div class="bento-idx">04 // CONVERSION ARCHITECTURE</div>
+              <h3>Designed to Book High-Intent Clients</h3>
+              <p>
+                Interactive showcases prove your craft faster than any case-study paragraph—holding visitor attention longer and guiding qualified leads directly into a discovery call.
+              </p>
+            </div>
+            <div class="micro-viz">
+              <div class="funnel-bars">
+                <div class="f-row"><span>AVG. DWELL</span><div class="f-track"><div class="f-fill" style="width:92%"></div></div><span style="color:var(--cyan);">3.4×</span></div>
+                <div class="f-row"><span>INTERACTION</span><div class="f-track"><div class="f-fill" style="width:84%"></div></div><span style="color:var(--cyan);">78%</span></div>
+                <div class="f-row"><span>BOOKED CALLS</span><div class="f-track"><div class="f-fill" style="width:76%"></div></div><span style="color:var(--pink);">+210%</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="process-strip reveal">
+          <div class="proc-step">
+            <div class="proc-num">PHASE 01</div>
+            <h4>Deconstruct</h4>
+            <p>30-minute discovery audit covering brand positioning, audience psychology, and visual whitespace.</p>
+          </div>
+          <div class="proc-step">
+            <div class="proc-num">PHASE 02</div>
+            <h4>Prototype</h4>
+            <p>Working interactive art direction in the browser—never lifeless static slide decks.</p>
+          </div>
+          <div class="proc-step">
+            <div class="proc-num">PHASE 03</div>
+            <h4>Engineer</h4>
+            <p>Production code, GLSL shaders, responsive grid precision, and cross-device QA.</p>
+          </div>
+          <div class="proc-step">
+            <div class="proc-num">PHASE 04</div>
+            <h4>Launch</h4>
+            <p>Zero-friction deployment, Lighthouse 100 verification, and clean repository handoff.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04 // INTERACTIVE SCOPE CONFIGURATOR
+         ==================================================================== -->
+    <section class="estimator-section" id="estimator">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="kicker">04 // SCOPE CONFIGURATOR</div>
+            <h2 class="section-title">Configure your build.<br />Instant scope &amp; timeline.</h2>
+          </div>
+          <p class="section-lead">
+            Dial in architecture, visual intensity, modules, and sprint speed below—then lock your scope directly into our discovery call booking form.
+          </p>
+        </div>
+
+        <div class="estimator-grid reveal">
+          <div class="win-frame">
+            <div class="win-bar">
+              <span class="win-bar-title">■ SCOPE_CONFIGURATOR.EXE</span>
+              <span class="win-bar-controls" aria-hidden="true">
+                <span class="win-glyph">_</span>
+                <span class="win-glyph">□</span>
+                <span class="win-glyph">×</span>
+              </span>
+            </div>
+
+            <div class="est-panel-body">
+              <div class="est-group">
+                <div class="est-label"><span>01 // PROJECT ARCHITECTURE</span><span id="lbl-type">FLAGSHIP LANDING PAGE</span></div>
+                <div class="choice-grid" data-group="type">
+                  <button class="choice-card selected" type="button" data-val="landing" data-price="4500" data-weeks="2" data-label="Flagship Landing Page">
+                    <div class="cc-title">Flagship Landing Page</div>
+                    <div class="cc-meta">High-impact single-page launch · From $4.5k</div>
+                  </button>
+                  <button class="choice-card" type="button" data-val="brandworld" data-price="9500" data-weeks="4" data-label="Multi-Page Brand World">
+                    <div class="cc-title">Multi-Page Brand World</div>
+                    <div class="cc-meta">5–10 custom pages + CMS · From $9.5k</div>
+                  </button>
+                  <button class="choice-card" type="button" data-val="webapp" data-price="14500" data-weeks="6" data-label="Interactive Web App / OS UI">
+                    <div class="cc-title">Interactive Web App / OS UI</div>
+                    <div class="cc-meta">Bespoke Win9x or SaaS UI · From $14.5k</div>
+                  </button>
+                  <button class="choice-card" type="button" data-val="commerce" data-price="12000" data-weeks="5" data-label="Bespoke E-Commerce">
+                    <div class="cc-title">Bespoke E-Commerce</div>
+                    <div class="cc-meta">Headless storefront + drops · From $12k</div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="est-group">
+                <div class="est-label"><span>02 // VISUAL &amp; MOTION INTENSITY</span><span id="lbl-tier">KINETIC EDITORIAL</span></div>
+                <div class="choice-grid cols-3" data-group="tier">
+                  <button class="choice-card" type="button" data-val="clean" data-mult="1" data-extraweeks="0" data-label="Swiss / Minimal Grid">
+                    <div class="cc-title">Swiss / Minimal</div>
+                    <div class="cc-meta">Crisp grid &amp; micro-motion</div>
+                  </button>
+                  <button class="choice-card selected" type="button" data-val="kinetic" data-mult="1.25" data-extraweeks="1" data-label="Win9x / Kinetic Editorial">
+                    <div class="cc-title">Win9x / Kinetic</div>
+                    <div class="cc-meta">Interactive windows + live demos</div>
+                  </button>
+                  <button class="choice-card" type="button" data-val="webgl" data-mult="1.55" data-extraweeks="2" data-label="Full WebGL / Experimental">
+                    <div class="cc-title">Full WebGL / 3D</div>
+                    <div class="cc-meta">Custom shaders &amp; spatial FX</div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="est-group">
+                <div class="est-label"><span>03 // POWER MODULES (OPTIONAL)</span><span id="lbl-addons">1 SELECTED</span></div>
+                <div class="addon-pills">
+                  <button class="addon-pill selected" type="button" data-addon="Design System & Tokens" data-price="1800" data-weeks="1">+ Design System &amp; Tokens</button>
+                  <button class="addon-pill" type="button" data-addon="Custom GLSL Shaders" data-price="2400" data-weeks="1">+ Custom GLSL Shaders</button>
+                  <button class="addon-pill" type="button" data-addon="Win9x Interactive OS Mode" data-price="2200" data-weeks="1">+ Win9x Interactive OS Mode</button>
+                  <button class="addon-pill" type="button" data-addon="Headless CMS" data-price="1600" data-weeks="1">+ Headless CMS</button>
+                  <button class="addon-pill" type="button" data-addon="Conversion Copywriting" data-price="1400" data-weeks="0.5">+ Conversion Copywriting</button>
+                </div>
+              </div>
+
+              <div class="est-group">
+                <div class="est-label"><span>04 // DELIVERY VELOCITY</span><span id="lbl-speed">STANDARD SPRINT</span></div>
+                <div class="choice-grid cols-3" data-group="speed">
+                  <button class="choice-card selected" type="button" data-val="standard" data-mult="1" data-speedmult="1" data-label="Standard Sprint">
+                    <div class="cc-title">Standard Sprint</div>
+                    <div class="cc-meta">Balanced review cycles</div>
+                  </button>
+                  <button class="choice-card" type="button" data-val="turbo" data-mult="1.25" data-speedmult="0.65" data-label="Accelerated Priority">
+                    <div class="cc-title">Accelerated Priority</div>
+                    <div class="cc-meta">Dedicated sprint (-35% time)</div>
+                  </button>
+                  <button class="choice-card" type="button" data-val="flexible" data-mult="0.92" data-speedmult="1.25" data-label="Flexible Window">
+                    <div class="cc-title">Flexible Window</div>
+                    <div class="cc-meta">Relaxed schedule (-8%)</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Summary Readout Window -->
+          <aside class="win-frame est-summary" aria-label="Estimated project scope">
+            <div class="win-bar">
+              <span class="win-bar-title">■ ESTIMATE_READOUT.SYS</span>
+              <span class="win-bar-controls" aria-hidden="true"><span class="win-glyph">□</span></span>
+            </div>
+            <div class="sum-body">
+              <div class="sum-price" id="est-price">$7,400 – $9,200</div>
+              <div class="sum-timeline" id="est-timeline">ESTIMATED DELIVERY: 3 – 4 WEEKS</div>
+
+              <ul class="sum-list">
+                <li><span>Architecture</span><strong id="sum-type">Flagship Landing Page</strong></li>
+                <li><span>Visual Tier</span><strong id="sum-tier">Win9x / Kinetic Editorial</strong></li>
+                <li><span>Modules</span><strong id="sum-addons">Design System &amp; Tokens</strong></li>
+                <li><span>Velocity</span><strong id="sum-speed">Standard Sprint</strong></li>
+              </ul>
+
+              <div class="est-label" style="margin-bottom:8px;"><span>RECOMMENDED STACK</span></div>
+              <div class="stack-tags" id="est-stack"></div>
+
+              <button class="btn-primary" id="carry-scope-btn" type="button" style="width:100%;" data-cursor="LOCK">
+                LOCK SCOPE &amp; BOOK CALL →
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         05 // DISCOVERY CALL BOOKING ENGINE
+         ==================================================================== -->
+    <section class="discovery-section" id="discovery">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="kicker">05 // LAUNCH SEQUENCE</div>
+            <h2 class="section-title">Book your 30-minute<br />Discovery Call.</h2>
+          </div>
+          <p class="section-lead">
+            Speak directly with the Live95Labs designer &amp; engineer building your site. Zero fluff—leave with a sharp visual direction and fixed-scope roadmap.
+          </p>
+        </div>
+
+        <div class="discovery-grid reveal">
+          <div class="disc-info">
+            <div class="win-frame">
+              <div class="win-bar">
+                <span class="win-bar-title">■ CALL_AGENDA.TXT</span>
+                <span class="win-bar-controls" aria-hidden="true"><span class="win-glyph">_</span></span>
+              </div>
+              <div class="disc-card-body">
+                <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:4px;">What happens in 30 minutes</h3>
+                <ul class="agenda-list">
+                  <li>
+                    <span class="ag-num">01</span>
+                    <div><strong>Positioning &amp; Interface Audit</strong>Pinpoint what makes your current web presence blend in and how to break out.</div>
+                  </li>
+                  <li>
+                    <span class="ag-num">02</span>
+                    <div><strong>Live Style Calibration</strong>Select your territory—Win9x OS, Swiss Brutalist, Cyberpunk HUD, Luxury, or Neobrutalist.</div>
+                  </li>
+                  <li>
+                    <span class="ag-num">03</span>
+                    <div><strong>Fixed Scope &amp; Launch Plan</strong>Get transparent pricing, exact sprint schedule, and hosting architecture.</div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="win-frame">
+              <div class="disc-card-body direct-mail">
+                <div>
+                  <div style="font-family:var(--font-mono); font-size:0.64rem; color:var(--cyan); margin-bottom:4px;">DIRECT LINE // LIVE95LABS</div>
+                  <code id="studio-email">protocol95@live95labs.io</code>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="tool-btn" id="copy-email-btn" type="button">COPY EMAIL</button>
+                  <a class="tool-btn" href="https://github.com/live95labs" target="_blank" rel="noopener">GITHUB ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Booking Terminal Window -->
+          <div class="win-frame">
+            <div class="win-bar">
+              <span class="win-bar-title">■ DISCOVERY_BOOKING.EXE — LIVE95LABS</span>
+              <span class="win-bar-controls" aria-hidden="true">
+                <span class="win-glyph">_</span>
+                <span class="win-glyph">□</span>
+                <span class="win-glyph">×</span>
+              </span>
+            </div>
+
+            <div class="booking-body">
+              <div class="scope-banner hidden" id="scope-banner">
+                <span id="scope-banner-text">ATTACHED SCOPE</span>
+                <button class="tool-btn" id="clear-scope-btn" type="button" style="padding:4px 9px;">CLEAR</button>
+              </div>
+
+              <form id="booking-form">
+                <div class="est-label" style="margin-bottom:8px;">
+                  <span>1. SELECT A DATE</span>
+                  <span id="tz-display">LOCAL TIME</span>
+                </div>
+                <div class="date-strip" id="date-strip"></div>
+
+                <div class="est-label" style="margin-bottom:8px;">
+                  <span>2. SELECT A TIME SLOT (30 MIN)</span>
+                  <span id="selected-datetime-label">CHOOSE SLOT</span>
+                </div>
+                <div class="slot-grid" id="slot-grid">
+                  <button class="slot-btn selected" type="button" data-time="09:30">09:30 AM</button>
+                  <button class="slot-btn" type="button" data-time="11:00">11:00 AM</button>
+                  <button class="slot-btn" type="button" data-time="14:00">02:00 PM</button>
+                  <button class="slot-btn" type="button" data-time="16:30">04:30 PM</button>
+                </div>
+
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="f-name">YOUR NAME *</label>
+                    <input id="f-name" name="name" type="text" placeholder="Alex Mercer" required />
+                  </div>
+                  <div class="field">
+                    <label for="f-email">WORK EMAIL *</label>
+                    <input id="f-email" name="email" type="email" placeholder="alex@company.com" required />
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="f-style">FAVORITE MATRIX STYLE</label>
+                    <select id="f-style" name="style">
+                      <option value="Live95Labs Win9x OS / Vaporwave">01 // Live95Labs Win9x OS / Vaporwave</option>
+                      <option value="Editorial Swiss Brutalism">02 // Editorial Swiss Brutalism</option>
+                      <option value="Cyberpunk Glassmorphism HUD">03 // Cyberpunk Glassmorphism HUD</option>
+                      <option value="Ultra-Clean Quiet Luxury">04 // Ultra-Clean Quiet Luxury</option>
+                      <option value="Playful Neobrutalist Pop">05 // Playful Neobrutalist Pop</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="f-url">CURRENT SITE (OPTIONAL)</label>
+                    <input id="f-url" name="url" type="text" placeholder="https://yourbrand.com" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="f-notes">PROJECT VISION / GOALS</label>
+                  <textarea id="f-notes" name="notes" rows="3" placeholder="Tell us what you're launching and what visual direction excites you..."></textarea>
+                </div>
+
+                <button class="btn-primary" type="submit" style="width:100%;" data-cursor="CONFIRM">
+                  CONFIRM DISCOVERY CALL →
+                </button>
+              </form>
+
+              <!-- Confirmed Digital Pass -->
+              <div class="booking-pass" id="booking-pass" aria-live="polite">
+                <div class="pass-code" id="pass-ref">● MISSION BRIEF CONFIRMED // REF #P95-0000</div>
+                <h3>You’re locked in, <span id="pass-name">Partner</span>.</h3>
+                <p style="color:var(--text-dim); font-size:0.9rem;">
+                  Calendar details &amp; private video link prepared for <strong id="pass-email" style="color:var(--text);"></strong>.
+                </p>
+                <div class="pass-meta">
+                  <div><span>DATE &amp; TIME</span><strong id="pass-when"></strong></div>
+                  <div><span>STYLE DIRECTION</span><strong id="pass-style"></strong></div>
+                  <div><span>ATTACHED SCOPE</span><strong id="pass-scope"></strong></div>
+                  <div><span>HOST</span><strong>PROTOCOL 95 // LIVE95LABS</strong></div>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <button class="btn-primary" id="download-ics-btn" type="button">DOWNLOAD .ICS INVITE ↓</button>
+                  <button class="tool-btn" id="rebook-btn" type="button">BOOK ANOTHER SLOT</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="brand-prism" aria-hidden="true"></span>
+        <span>PROTOCOL 95 // A LIVE95LABS STUDIO</span>
+      </div>
+      <span>WIN9X TEAL × VAPORWAVE × SWISS GRID · <a href="https://github.com/live95labs" target="_blank" rel="noopener" style="color:var(--cyan); text-decoration:none;">GITHUB.COM/LIVE95LABS</a></span>
+      <span>© <span id="year"></span> PROTOCOL 95 · LIVE95LABS</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

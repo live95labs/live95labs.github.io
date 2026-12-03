@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SYNTH95_AUDIO.EXE // LIVE95LABS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --desk: #042529;
+    --win: #c0c0c0;
+    --light: #ffffff;
+    --mid: #dfdfdf;
+    --dark: #808080;
+    --darker: #0a0a0a;
+    --teal: #008080;
+    --cyan: #00f5d4;
+    --pink: #ff3cac;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    min-height: 100%;
+    background:
+      radial-gradient(circle at 80% 18%, rgba(255, 60, 172, 0.28), transparent 44%),
+      radial-gradient(circle at 15% 85%, rgba(0, 245, 212, 0.2), transparent 46%),
+      linear-gradient(180deg, #042327, #005b60 55%, #241033);
+    font-family: 'IBM Plex Mono', monospace;
+    color: #111;
+    padding: 18px;
+    display: grid;
+    place-items: center;
+  }
+
+  .bevel-out {
+    background: var(--win);
+    border-top: 2px solid var(--light);
+    border-left: 2px solid var(--light);
+    border-right: 2px solid var(--darker);
+    border-bottom: 2px solid var(--darker);
+    box-shadow: inset -1px -1px 0 var(--dark), inset 1px 1px 0 var(--mid);
+  }
+  .bevel-in {
+    background: #061316;
+    border-top: 2px solid var(--dark);
+    border-left: 2px solid var(--dark);
+    border-right: 2px solid var(--light);
+    border-bottom: 2px solid var(--light);
+    box-shadow: inset 1px 1px 0 var(--darker);
+  }
+
+  .deck {
+    width: min(920px, 100%);
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.55);
+  }
+  .titlebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    background: linear-gradient(90deg, var(--teal), #5a2b86, var(--pink));
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+  .deck-body {
+    padding: 14px;
+    display: grid;
+    gap: 14px;
+  }
+
+  /* Oscilloscope + Knobs Row */
+  .top-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 14px;
+  }
+  .scope-box {
+    padding: 10px;
+    position: relative;
+  }
+  canvas#scope {
+    width: 100%;
+    height: 150px;
+    display: block;
+  }
+  .scope-hud {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--cyan);
+    margin-top: 6px;
+  }
+
+  .ctrl-panel {
+    padding: 12px;
+    display: grid;
+    gap: 10px;
+    background: #b5b5b5;
+  }
+  .ctrl-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .wave-btns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .w-btn {
+    padding: 6px 4px;
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #111;
+  }
+  .w-btn.active {
+    background: var(--teal);
+    color: #fff;
+    border-top: 2px solid var(--darker);
+    border-left: 2px solid var(--darker);
+    border-right: 2px solid var(--light);
+    border-bottom: 2px solid var(--light);
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--pink);
+    cursor: pointer;
+  }
+
+  /* 8-Step Sequencer */
+  .seq-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .seq-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+  }
+  .step-pad {
+    padding: 12px 4px;
+    text-align: center;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #111;
+  }
+  .step-pad.on {
+    background: var(--pink);
+    color: #fff;
+  }
+  .step-pad.playing {
+    outline: 3px solid var(--cyan);
+    background: var(--cyan);
+    color: #041315;
+  }
+
+  /* Playable Synth Keys */
+  .keys {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+  }
+  .key-btn {
+    height: 76px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 8px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #f4f4f4;
+    color: #111;
+  }
+  .key-btn:active, .key-btn.hit {
+    background: var(--cyan);
+    border-top: 2px solid var(--darker);
+    border-left: 2px solid var(--darker);
+    border-right: 2px solid var(--light);
+    border-bottom: 2px solid var(--light);
+    transform: translateY(2px);
+  }
+  .key-btn span { font-size: 9px; opacity: 0.65; }
+
+  .foot-status {
+    padding: 6px 10px;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--dark);
+    color: #222;
+  }
+
+  @media (max-width: 720px) {
+    .top-row { grid-template-columns: 1fr; }
+    .seq-grid, .keys { grid-template-columns: repeat(4, 1fr); }
+    body { padding: 10px; }
+  }
+</style>
+</head>
+<body>
+  <main class="deck bevel-out">
+    <div class="titlebar">
+      <span>■ C:\LIVE95LABS\SYNTH95_AUDIO.EXE — VAPORWAVE SYNTH DECK</span>
+      <span>16-BIT WEB AUDIO</span>
+    </div>
+
+    <div class="deck-body">
+      <div class="top-row">
+        <div class="scope-box bevel-in">
+          <canvas id="scope" width="520" height="160"></canvas>
+          <div class="scope-hud">
+            <span id="hud-note">NOTE: STANDBY</span>
+            <span id="hud-wave">OSC: SAWTOOTH</span>
+            <span id="hud-bpm">112 BPM</span>
+          </div>
+        </div>
+
+        <div class="ctrl-panel bevel-out">
+          <div>
+            <div class="ctrl-label"><span>WAVEFORM</span><span id="lbl-wf">SAW</span></div>
+            <div class="wave-btns">
+              <button class="w-btn bevel-out active" data-wave="sawtooth">SAW</button>
+              <button class="w-btn bevel-out" data-wave="square">SQR</button>
+              <button class="w-btn bevel-out" data-wave="triangle">TRI</button>
+              <button class="w-btn bevel-out" data-wave="sine">SIN</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="ctrl-label"><span>LOWPASS FILTER</span><span id="lbl-flt">2200 Hz</span></div>
+            <input type="range" id="filter-rng" min="250" max="6000" value="2200" />
+          </div>
+
+          <div>
+            <div class="ctrl-label"><span>TEMPO (BPM)</span><span id="lbl-bpm">112</span></div>
+            <input type="range" id="bpm-rng" min="72" max="152" value="112" />
+          </div>
+
+          <div style="display:flex; gap:6px;">
+            <button class="w-btn bevel-out" id="play-seq" style="flex:1; background:#008080; color:#fff;">▶ PLAY LOOP</button>
+            <button class="w-btn bevel-out" id="rand-seq">RANDOMIZE</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8-Step Vaporwave Sequencer -->
+      <div class="bevel-out" style="padding:10px;">
+        <div class="seq-head">
+          <span style="font-size:11px; font-weight:700;">8-STEP VAPORWAVE ARPEGGIATOR (TOGGLE STEPS)</span>
+          <span style="font-size:10px; color:#333;">C MINOR PENTATONIC</span>
+        </div>
+        <div class="seq-grid" id="seq-grid"></div>
+      </div>
+
+      <!-- Playable Keys -->
+      <div>
+        <div style="font-size:11px; font-weight:700; margin-bottom:6px;">CLICK KEYS TO PLAY LIVE SYNTH NOTES</div>
+        <div class="keys" id="keys"></div>
+      </div>
+    </div>
+
+    <div class="foot-status">
+      <span>LIVE95LABS // ZERO-SAMPLE WEB AUDIO ENGINE</span>
+      <span id="audio-state">READY</span>
+    </div>
+  </main>
+
+<script>
+  const notifyParent = (label) => {
+    try {
+      window.parent.postMessage({ type: 'P95_DEMO_EVENT', demo: 'synth95', label }, '*');
+    } catch (_) {}
+  };
+
+  const NOTES = [
+    { name: 'C4', freq: 261.63 },
+    { name: 'Eb4', freq: 311.13 },
+    { name: 'F4', freq: 349.23 },
+    { name: 'G4', freq: 392.00 },
+    { name: 'Bb4', freq: 466.16 },
+    { name: 'C5', freq: 523.25 },
+    { name: 'Eb5', freq: 622.25 },
+    { name: 'G5', freq: 783.99 },
+  ];
+
+  let ctx = null;
+  let analyser = null;
+  let waveType = 'sawtooth';
+  let cutoff = 2200;
+  let bpm = 112;
+  let seqOn = false;
+  let seqTimer = null;
+  let stepIdx = 0;
+  const steps = [true, false, true, true, false, true, false, true];
+
+  function ensureAudio() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      ctx = new AC();
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+  }
+
+  function playNote(note, dur = 0.24) {
+    ensureAudio();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+
+    osc.type = waveType;
+    osc.frequency.setValueAtTime(note.freq, now);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(cutoff, now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.16, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(analyser);
+
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+
+    document.getElementById('hud-note').textContent = `NOTE: ${note.name} (${note.freq.toFixed(0)}Hz)`;
+    document.getElementById('audio-state').textContent = `PLAYING ${note.name}`;
+  }
+
+  // Render keys
+  const keysEl = document.getElementById('keys');
+  NOTES.forEach((n) => {
+    const btn = document.createElement('button');
+    btn.className = 'key-btn bevel-out';
+    btn.innerHTML = `${n.name}<span>${Math.round(n.freq)}Hz</span>`;
+    btn.addEventListener('pointerdown', () => {
+      playNote(n, 0.35);
+      notifyParent(`Played Synth95 note ${n.name}`);
+    });
+    keysEl.appendChild(btn);
+  });
+
+  // Render sequencer steps
+  const seqGrid = document.getElementById('seq-grid');
+  function renderSteps() {
+    seqGrid.innerHTML = '';
+    steps.forEach((active, i) => {
+      const b = document.createElement('button');
+      b.className = 'step-pad bevel-out' + (active ? ' on' : '');
+      b.textContent = `0${i + 1} · ${NOTES[i].name}`;
+      b.addEventListener('click', () => {
+        steps[i] = !steps[i];
+        b.classList.toggle('on', steps[i]);
+        notifyParent(`Toggled step 0${i + 1}`);
+      });
+      seqGrid.appendChild(b);
+    });
+  }
+  renderSteps();
+
+  function tickSeq() {
+    const pads = [...seqGrid.children];
+    pads.forEach((p, idx) => p.classList.toggle('playing', idx === stepIdx));
+    if (steps[stepIdx]) playNote(NOTES[stepIdx], 0.22);
+    stepIdx = (stepIdx + 1) % 8;
+  }
+
+  const playBtn = document.getElementById('play-seq');
+  function restartTimer() {
+    clearInterval(seqTimer);
+    if (seqOn) seqTimer = setInterval(tickSeq, (60000 / bpm) / 2);
+  }
+  playBtn.addEventListener('click', () => {
+    seqOn = !seqOn;
+    playBtn.textContent = seqOn ? '■ STOP LOOP' : '▶ PLAY LOOP';
+    if (seqOn) {
+      ensureAudio();
+      tickSeq();
+      restartTimer();
+      notifyParent('Started Synth95 arpeggiator loop');
+    } else {
+      clearInterval(seqTimer);
+      [...seqGrid.children].forEach((p) => p.classList.remove('playing'));
+      notifyParent('Stopped Synth95 loop');
+    }
+  });
+
+  document.getElementById('rand-seq').addEventListener('click', () => {
+    for (let i = 0; i < 8; i++) steps[i] = Math.random() > 0.42;
+    renderSteps();
+    notifyParent('Randomized Synth95 pattern');
+  });
+
+  // Waveform & sliders
+  document.querySelectorAll('[data-wave]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-wave]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      waveType = btn.dataset.wave;
+      document.getElementById('lbl-wf').textContent = btn.textContent;
+      document.getElementById('hud-wave').textContent = `OSC: ${waveType.toUpperCase()}`;
+      notifyParent(`Waveform → ${waveType.toUpperCase()}`);
+    });
+  });
+
+  document.getElementById('filter-rng').addEventListener('input', (e) => {
+    cutoff = Number(e.target.value);
+    document.getElementById('lbl-flt').textContent = `${cutoff} Hz`;
+  });
+  document.getElementById('bpm-rng').addEventListener('input', (e) => {
+    bpm = Number(e.target.value);
+    document.getElementById('lbl-bpm').textContent = bpm;
+    document.getElementById('hud-bpm').textContent = `${bpm} BPM`;
+    restartTimer();
+  });
+
+  // Live Oscilloscope Canvas
+  const canvas = document.getElementById('scope');
+  const sctx = canvas.getContext('2d');
+  let idlePhase = 0;
+  function drawScope() {
+    const w = canvas.width, h = canvas.height;
+    sctx.fillStyle = '#051215';
+    sctx.fillRect(0, 0, w, h);
+
+    // Subtle grid
+    sctx.strokeStyle = 'rgba(0, 245, 212, 0.12)';
+    sctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 32) { sctx.beginPath(); sctx.moveTo(x, 0); sctx.lineTo(x, h); sctx.stroke(); }
+    for (let y = 0; y < h; y += 32) { sctx.beginPath(); sctx.moveTo(0, y); sctx.lineTo(w, y); sctx.stroke(); }
+
+    sctx.strokeStyle = '#00f5d4';
+    sctx.lineWidth = 2.2;
+    sctx.beginPath();
+    if (analyser) {
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteTimeDomainData(data);
+      const slice = w / data.length;
+      for (let i = 0; i < data.length; i++) {
+        const v = data[i] / 128.0;
+        const y = (v * h) / 2;
+        if (i === 0) sctx.moveTo(0, y);
+        else sctx.lineTo(i * slice, y);
+      }
+    } else {
+      for (let x = 0; x < w; x += 4) {
+        const y = h / 2 + Math.sin(x * 0.045 + idlePhase) * 22 * Math.sin(x * 0.008);
+        if (x === 0) sctx.moveTo(x, y);
+        else sctx.lineTo(x, y);
+      }
+      idlePhase += 0.06;
+    }
+    sctx.stroke();
+    requestAnimationFrame(drawScope);
+  }
+  drawScope();
+</script>
+</body>
+</html>

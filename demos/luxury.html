@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MAISON VÉLA // GENÈVE — Haute Horlogerie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f6f3ed;
+    --surface: #efebe2;
+    --ink: #181614;
+    --muted: #6f695f;
+    --gold: #a98752;
+    --hairline: rgba(24, 22, 20, 0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 34px 56px;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .wordmark {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.45rem;
+    letter-spacing: 0.24em;
+    font-weight: 500;
+  }
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .nav-links span { cursor: pointer; transition: color 0.3s; }
+  .nav-links span:hover { color: var(--ink); }
+  .salon-btn {
+    background: transparent;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    padding: 9px 18px;
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.35s, color 0.35s;
+  }
+  .salon-btn:hover { background: var(--ink); color: var(--bg); }
+
+  /* Hero Showcase */
+  .atelier {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+    align-items: center;
+    padding: 46px 0 42px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .eyebrow {
+    font-size: 0.66rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.4rem, 5vw, 3.85rem);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+  .copy {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 44ch;
+    margin-bottom: 30px;
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 20px 0;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    margin-bottom: 26px;
+  }
+  .spec-k {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .spec-v {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  .cta-line {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .btn-luxury {
+    background: var(--ink);
+    color: var(--bg);
+    border: 1px solid var(--ink);
+    padding: 13px 28px;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.35s, color 0.35s;
+  }
+  .btn-luxury:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+  .price-tag {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+  }
+
+  /* Live Mechanical Watch Stage */
+  .watch-stage {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    padding: 34px 24px 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    transition: background 0.6s ease;
+  }
+  .watch-stage.dark-dial {
+    background: #1a1816;
+    color: #f6f3ed;
+  }
+  .watch-stage.dark-dial .dial-caption { color: rgba(246, 243, 237, 0.65); }
+  svg#watch-svg {
+    width: 245px;
+    height: 245px;
+    filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.14));
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .watch-stage:hover svg#watch-svg { transform: scale(1.03); }
+  .dial-caption {
+    margin-top: 18px;
+    font-size: 0.64rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Collection Selector */
+  .collection {
+    padding-top: 32px;
+  }
+  .collection-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 18px;
+  }
+  .collection-head h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+    font-size: 1.55rem;
+  }
+  .collection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .piece-card {
+    border: 1px solid var(--hairline);
+    padding: 18px;
+    cursor: pointer;
+    transition: border-color 0.35s, background 0.35s, transform 0.35s;
+    background: transparent;
+    text-align: left;
+    color: inherit;
+  }
+  .piece-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+  .piece-card.active {
+    border-color: var(--ink);
+    background: var(--surface);
+  }
+  .piece-ref {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .piece-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.3rem;
+    margin-bottom: 4px;
+  }
+  .piece-meta {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  /* Private Salon Toast */
+  .salon-panel {
+    margin-top: 24px;
+    padding: 18px 22px;
+    border: 1px solid var(--gold);
+    background: rgba(169, 135, 82, 0.08);
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .salon-panel.open { display: flex; }
+  .salon-panel p {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.15rem;
+  }
+
+  @media (max-width: 720px) {
+    .page { padding: 18px 18px 40px; }
+    .nav-links { display: none; }
+    .atelier { grid-template-columns: 1fr; gap: 28px; padding: 28px 0; }
+    .collection-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="wordmark">MAISON VÉLA</div>
+      <nav class="nav-links">
+        <span>CALIBRES</span>
+        <span>SAVOIR-FAIRE</span>
+        <span>GENÈVE</span>
+      </nav>
+      <button class="salon-btn" id="btn-salon">PRIVATE SALON</button>
+    </header>
+
+    <section class="atelier">
+      <div>
+        <div class="eyebrow" id="p-eyebrow">ÉDITION LIMITÉE — REF. 0412</div>
+        <h1 id="p-title">L’Éclipse <em>Solaire</em></h1>
+        <p class="copy" id="p-copy">
+          Hand-finished in 18k rose gold with an ultra-thin 4.1mm architectural calibre. Every surface is satin-brushed over forty-eight hours to achieve quiet, timeless stillness.
+        </p>
+
+        <div class="spec-grid">
+          <div>
+            <div class="spec-k">CALIBRE</div>
+            <div class="spec-v" id="p-cal">MV-09 Manual</div>
+          </div>
+          <div>
+            <div class="spec-k">CASE</div>
+            <div class="spec-v" id="p-case">39mm Rose Gold</div>
+          </div>
+          <div>
+            <div class="spec-k">RESERVE</div>
+            <div class="spec-v" id="p-res">84 Hours</div>
+          </div>
+        </div>
+
+        <div class="cta-line">
+          <button class="btn-luxury" id="btn-inquire">REQUEST ALLOCATION</button>
+          <span class="price-tag" id="p-price">CHF 42,000</span>
+        </div>
+      </div>
+
+      <div class="watch-stage" id="watch-stage">
+        <svg id="watch-svg" viewBox="0 0 260 260" aria-label="Live mechanical watch dial">
+          <defs>
+            <linearGradient id="bezelGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#d8be92" id="g-stop-1" />
+              <stop offset="50%" stop-color="#9e7b47" id="g-stop-2" />
+              <stop offset="100%" stop-color="#e8d4b0" id="g-stop-3" />
+            </linearGradient>
+          </defs>
+          <!-- Outer Case -->
+          <circle cx="130" cy="130" r="114" fill="url(#bezelGrad)" />
+          <circle cx="130" cy="130" r="103" fill="#f7f4ee" id="dial-face" />
+          <circle cx="130" cy="130" r="96" fill="none" stroke="rgba(169,135,82,0.35)" stroke-width="0.8" />
+          <!-- Hour markers -->
+          <g id="markers"></g>
+          <!-- Brand on dial -->
+          <text x="130" y="92" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="11" letter-spacing="4" fill="#181614" id="dial-brand">VÉLA</text>
+          <text x="130" y="176" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" letter-spacing="2.5" fill="#8b7d6b" id="dial-sub">GENÈVE</text>
+          <!-- Hands -->
+          <line id="hand-hour" x1="130" y1="130" x2="130" y2="76" stroke="#181614" stroke-width="3.2" stroke-linecap="round" />
+          <line id="hand-min" x1="130" y1="130" x2="130" y2="54" stroke="#181614" stroke-width="2" stroke-linecap="round" />
+          <line id="hand-sec" x1="130" y1="146" x2="130" y2="48" stroke="#a98752" stroke-width="1" stroke-linecap="round" />
+          <circle cx="130" cy="130" r="4.5" fill="#a98752" />
+        </svg>
+        <div class="dial-caption" id="dial-caption">LIVE SWISS CALIBRE // GENEVA TIME</div>
+      </div>
+    </section>
+
+    <section class="collection">
+      <div class="collection-head">
+        <h2>The Permanent Collection</h2>
+        <span style="font-size:0.64rem; letter-spacing:0.2em; color:var(--muted);">SELECT A TIMEPIECE</span>
+      </div>
+      <div class="collection-grid">
+        <button class="piece-card active" data-id="solaire">
+          <div class="piece-ref">REF. 0412</div>
+          <div class="piece-name">L’Éclipse Solaire</div>
+          <div class="piece-meta">Alabaster Dial · 18k Rose Gold</div>
+        </button>
+        <button class="piece-card" data-id="nocturne">
+          <div class="piece-ref">REF. 0819</div>
+          <div class="piece-name">Nocturne Obsidienne</div>
+          <div class="piece-meta">Onyx Lacquer · Brushed Platinum</div>
+        </button>
+        <button class="piece-card" data-id="atelier">
+          <div class="piece-ref">REF. 1104</div>
+          <div class="piece-name">Atelier Champagne</div>
+          <div class="piece-meta">Sunray Sand · Yellow Gold</div>
+        </button>
+      </div>
+
+      <div class="salon-panel" id="salon-panel">
+        <p id="salon-msg">Your private viewing request for <strong>L’Éclipse Solaire</strong> has been noted by our Geneva Concierge.</p>
+        <button class="salon-btn" id="salon-close">DISMISS</button>
+      </div>
+    </section>
+  </div>
+
+<script>
+  const notifyParent = (label) => {
+    try {
+      window.parent.postMessage({ type: 'P95_DEMO_EVENT', demo: 'luxury', label }, '*');
+    } catch (_) {}
+  };
+
+  // Render 12 architectural watch indices
+  const markersG = document.getElementById('markers');
+  for (let i = 0; i < 12; i++) {
+    const a = (i * 30 - 90) * (Math.PI / 180);
+    const r1 = i % 3 === 0 ? 81 : 86;
+    const r2 = 94;
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', 130 + Math.cos(a) * r1);
+    line.setAttribute('y1', 130 + Math.sin(a) * r1);
+    line.setAttribute('x2', 130 + Math.cos(a) * r2);
+    line.setAttribute('y2', 130 + Math.sin(a) * r2);
+    line.setAttribute('stroke', '#a98752');
+    line.setAttribute('stroke-width', i % 3 === 0 ? '2' : '1');
+    markersG.appendChild(line);
+  }
+
+  // Smooth mechanical sweep clock
+  const hHand = document.getElementById('hand-hour');
+  const mHand = document.getElementById('hand-min');
+  const sHand = document.getElementById('hand-sec');
+  function tickWatch() {
+    const now = new Date();
+    const ms = now.getMilliseconds();
+    const sec = now.getSeconds() + ms / 1000;
+    const min = now.getMinutes() + sec / 60;
+    const hr = (now.getHours() % 12) + min / 60;
+    hHand.setAttribute('transform', `rotate(${hr * 30} 130 130)`);
+    mHand.setAttribute('transform', `rotate(${min * 6} 130 130)`);
+    sHand.setAttribute('transform', `rotate(${sec * 6} 130 130)`);
+    requestAnimationFrame(tickWatch);
+  }
+  tickWatch();
+
+  const pieces = {
+    solaire: {
+      eyebrow: 'ÉDITION LIMITÉE — REF. 0412',
+      title: 'L’Éclipse <em>Solaire</em>',
+      namePlain: 'L’Éclipse Solaire',
+      copy: 'Hand-finished in 18k rose gold with an ultra-thin 4.1mm architectural calibre. Every surface is satin-brushed over forty-eight hours to achieve quiet, timeless stillness.',
+      cal: 'MV-09 Manual',
+      case: '39mm Rose Gold',
+      res: '84 Hours',
+      price: 'CHF 42,000',
+      dialFill: '#f7f4ee',
+      handColor: '#181614',
+      stops: ['#d8be92', '#9e7b47', '#e8d4b0'],
+      darkStage: false,
+    },
+    nocturne: {
+      eyebrow: 'HAUTE COMPLICATION — REF. 0819',
+      title: 'Nocturne <em>Obsidienne</em>',
+      namePlain: 'Nocturne Obsidienne',
+      copy: 'Sculpted from 950 brushed platinum around a grand feu obsidian enamel dial. Designed for collectors who prize architectural restraint after midnight.',
+      cal: 'MV-14 Tourbillon',
+      case: '40mm Platinum',
+      res: '110 Hours',
+      price: 'CHF 68,500',
+      dialFill: '#121110',
+      handColor: '#f6f3ed',
+      stops: ['#d8dbe0', '#7e848d', '#eef1f5'],
+      darkStage: true,
+    },
+    atelier: {
+      eyebrow: 'ATELIER SERIES — REF. 1104',
+      title: 'Atelier <em>Champagne</em>',
+      namePlain: 'Atelier Champagne',
+      copy: 'Warm guilloché champagne brass paired with a sapphire exhibition caseback. Featherlight ergonomics engineered for daily quiet luxury.',
+      cal: 'MV-05 Micro-Rotor',
+      case: '37mm Yellow Gold',
+      res: '72 Hours',
+      price: 'CHF 36,800',
+      dialFill: '#ebe0cc',
+      handColor: '#2a241d',
+      stops: ['#e5cb8b', '#b08b3b', '#f3dfab'],
+      darkStage: false,
+    },
+  };
+
+  let currentPiece = pieces.solaire;
+
+  document.querySelectorAll('.piece-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.piece-card').forEach((c) => c.classList.remove('active'));
+      card.classList.add('active');
+      const p = pieces[card.dataset.id];
+      currentPiece = p;
+      document.getElementById('p-eyebrow').textContent = p.eyebrow;
+      document.getElementById('p-title').innerHTML = p.title;
+      document.getElementById('p-copy').textContent = p.copy;
+      document.getElementById('p-cal').textContent = p.cal;
+      document.getElementById('p-case').textContent = p.case;
+      document.getElementById('p-res').textContent = p.res;
+      document.getElementById('p-price').textContent = p.price;
+
+      document.getElementById('dial-face').setAttribute('fill', p.dialFill);
+      document.getElementById('dial-brand').setAttribute('fill', p.handColor);
+      hHand.setAttribute('stroke', p.handColor);
+      mHand.setAttribute('stroke', p.handColor);
+      document.getElementById('g-stop-1').setAttribute('stop-color', p.stops[0]);
+      document.getElementById('g-stop-2').setAttribute('stop-color', p.stops[1]);
+      document.getElementById('g-stop-3').setAttribute('stop-color', p.stops[2]);
+      document.getElementById('watch-stage').classList.toggle('dark-dial', p.darkStage);
+      notifyParent(`Viewed timepiece: ${p.namePlain}`);
+    });
+  });
+
+  const openSalon = (msg) => {
+    const panel = document.getElementById('salon-panel');
+    document.getElementById('salon-msg').innerHTML = msg;
+    panel.classList.add('open');
+  };
+
+  document.getElementById('btn-inquire').addEventListener('click', () => {
+    openSalon(`Allocation dossier prepared for <strong>${currentPiece.namePlain}</strong> (${currentPiece.price}).`);
+    notifyParent(`Requested allocation: ${currentPiece.namePlain}`);
+  });
+  document.getElementById('btn-salon').addEventListener('click', () => {
+    openSalon(`Private Salon consultation available in <strong>Geneva, Paris &amp; Tokyo</strong>.`);
+    notifyParent('Opened Private Salon inquiry');
+  });
+  document.getElementById('salon-close').addEventListener('click', () => {
+    document.getElementById('salon-panel').classList.remove('open');
+  });
+</script>
+</body>
+</html>

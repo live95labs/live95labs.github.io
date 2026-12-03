@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NEURALIS // AERO-X — Spatial Flight OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #04060d;
+    --panel: rgba(10, 16, 30, 0.68);
+    --border: rgba(0, 240, 255, 0.24);
+    --accent: #00f0ff;
+    --accent-2: #ff007a;
+    --glow: rgba(0, 240, 255, 0.35);
+    --text: #e6f6ff;
+    --muted: #7a9bb5;
+  }
+  body[data-mode="overdrive"] {
+    --accent: #ff007a;
+    --accent-2: #ffb800;
+    --border: rgba(255, 0, 122, 0.34);
+    --glow: rgba(255, 0, 122, 0.4);
+  }
+  body[data-mode="quantum"] {
+    --accent: #b8ff00;
+    --accent-2: #00f0ff;
+    --border: rgba(184, 255, 0, 0.32);
+    --glow: rgba(184, 255, 0, 0.32);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Animated cyber grid & scanlines */
+  .cyber-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 80% 15%, var(--glow), transparent 45%),
+      radial-gradient(circle at 15% 85%, rgba(255, 0, 122, 0.14), transparent 40%),
+      linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    pointer-events: none;
+    transition: background 0.5s ease;
+  }
+  .scanlines {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 22px 48px;
+  }
+
+  /* Top HUD Header */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--panel);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 0 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.08);
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    font-size: 0.95rem;
+  }
+  .pulse-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1);} 50% { opacity: 0.4; transform: scale(0.8);} }
+
+  .mode-switch {
+    display: flex;
+    gap: 6px;
+    background: rgba(0,0,0,0.45);
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    transition: all 0.25s;
+  }
+  .mode-btn.active {
+    background: var(--accent);
+    color: #03060c;
+    font-weight: 700;
+    box-shadow: 0 0 16px var(--glow);
+  }
+
+  /* Hero Grid */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 20px;
+    margin-top: 22px;
+    align-items: stretch;
+  }
+  .glass-card {
+    background: var(--panel);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.07);
+    transition: border-color 0.35s, transform 0.25s;
+  }
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.85;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 99px;
+    background: rgba(0, 240, 255, 0.06);
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    margin-bottom: 14px;
+    text-shadow: 0 0 28px var(--glow);
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    max-width: 48ch;
+  }
+
+  .telemetry-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .stat {
+    background: rgba(2, 6, 15, 0.65);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .stat-k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .stat-v {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn-cyber {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #04070e;
+    box-shadow: 0 0 22px var(--glow);
+    transition: transform 0.18s, box-shadow 0.25s;
+  }
+  .btn-cyber:hover { transform: translateY(-2px); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.03);
+    color: var(--text);
+    box-shadow: none;
+  }
+
+  /* Radar Panel */
+  .radar-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .radar-head {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  canvas#radar {
+    width: 100%;
+    max-width: 240px;
+    aspect-ratio: 1;
+    cursor: crosshair;
+  }
+  .radar-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent);
+    opacity: 0.85;
+    margin-top: 8px;
+  }
+
+  /* Lower Modules + Terminal */
+  .lower {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .module-list {
+    display: grid;
+    gap: 10px;
+  }
+  .mod-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 15px;
+    background: rgba(4, 10, 22, 0.72);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .mod-item.on {
+    border-color: var(--accent);
+    background: rgba(0, 240, 255, 0.06);
+  }
+  .mod-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .mod-sub {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .switch-pill {
+    width: 38px; height: 20px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.12);
+    position: relative;
+    transition: background 0.25s;
+    flex-shrink: 0;
+  }
+  .switch-pill::after {
+    content: "";
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.25s;
+  }
+  .mod-item.on .switch-pill { background: var(--accent); box-shadow: 0 0 12px var(--glow); }
+  .mod-item.on .switch-pill::after { transform: translateX(18px); background: #04070e; }
+
+  /* Terminal */
+  .terminal-out {
+    background: rgba(2, 5, 11, 0.85);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 12px;
+    height: 148px;
+    overflow-y: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.65;
+    color: #9ed8e8;
+    margin-bottom: 10px;
+  }
+  .terminal-out .ok { color: var(--accent); }
+  .terminal-out .warn { color: var(--accent-2); }
+  .cmd-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .cmd-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .cmd-pill:hover { background: var(--accent); color: #04070e; }
+
+  @media (max-width: 760px) {
+    .hero, .lower { grid-template-columns: 1fr; }
+    .telemetry-row { grid-template-columns: repeat(3, 1fr); }
+    .wrap { padding: 14px 14px 36px; }
+  }
+</style>
+</head>
+<body data-mode="stealth">
+  <div class="cyber-bg"></div>
+  <div class="scanlines"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="pulse-dot"></span>
+        NEURALIS // AERO-X
+      </div>
+      <div class="mode-switch" role="tablist" aria-label="Flight OS mode">
+        <button class="mode-btn active" data-mode="stealth">STEALTH</button>
+        <button class="mode-btn" data-mode="overdrive">OVERDRIVE</button>
+        <button class="mode-btn" data-mode="quantum">QUANTUM</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="glass-card">
+        <div class="tag">● OS v4.9 // ORBITAL TELEMETRY LIVE</div>
+        <h1>AUTONOMOUS SPATIAL FLIGHT INTERFACE</h1>
+        <p class="lead">
+          Zero-latency neural flight decks engineered with real-time LiDAR glassmorphism, predictive vector guidance, and tactical hardware telemetry.
+        </p>
+
+        <div class="telemetry-row">
+          <div class="stat">
+            <div class="stat-k">SYNC LATENCY</div>
+            <div class="stat-v" id="val-latency">0.42ms</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">THRUST VECTOR</div>
+            <div class="stat-v" id="val-thrust">94.8%</div>
+          </div>
+          <div class="stat">
+            <div class="stat-k">ACTIVE NODES</div>
+            <div class="stat-v" id="val-nodes">3 / 3</div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn-cyber" id="btn-ping">PING SATELLITE ARRAY</button>
+          <button class="btn-cyber btn-ghost" id="btn-scan">RUN LIDAR SWEEP</button>
+        </div>
+      </div>
+
+      <div class="glass-card radar-card">
+        <div class="radar-head">
+          <span>SECTOR 07 // RADAR</span>
+          <span id="radar-coords">AZ 142.8°</span>
+        </div>
+        <canvas id="radar" width="260" height="260"></canvas>
+        <div class="radar-hint">CLICK RADAR TO LOCK WAYPOINT</div>
+      </div>
+    </section>
+
+    <section class="lower">
+      <div class="glass-card">
+        <div class="radar-head" style="margin-bottom:12px;">
+          <span>SUBSYSTEM MODULES</span>
+          <span>TOGGLE LIVE</span>
+        </div>
+        <div class="module-list">
+          <div class="mod-item on" data-mod="OPTICAL CLOAK">
+            <div>
+              <div class="mod-name">OPTICAL CLOAK SHADER</div>
+              <div class="mod-sub">Adaptive refraction mesh & thermal mask</div>
+            </div>
+            <div class="switch-pill"></div>
+          </div>
+          <div class="mod-item on" data-mod="NEURAL AUTOPILOT">
+            <div>
+              <div class="mod-name">NEURAL AUTOPILOT CORE</div>
+              <div class="mod-sub">120Hz obstacle avoidance trajectory engine</div>
+            </div>
+            <div class="switch-pill"></div>
+          </div>
+          <div class="mod-item on" data-mod="ENCRYPTED UPLINK">
+            <div>
+              <div class="mod-name">QUANTUM UPLINK RELAY</div>
+              <div class="mod-sub">Post-quantum orbital telemetry channel</div>
+            </div>
+            <div class="switch-pill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="radar-head" style="margin-bottom:10px;">
+          <span>DIAGNOSTIC TERMINAL</span>
+          <span id="term-status">CONNECTED</span>
+        </div>
+        <div class="terminal-out" id="term-out">
+          <div><span class="ok">[00:01]</span> NEURALIS KERNEL INITIALIZED // MODE: STEALTH</div>
+          <div><span class="ok">[00:02]</span> GLASS SHADER PIPELINE LOCKED AT 60 FPS</div>
+          <div><span class="warn">[00:03]</span> AWAITING OPERATOR COMMAND...</div>
+        </div>
+        <div class="cmd-pills">
+          <button class="cmd-pill" data-cmd="diag --thermal">diag --thermal</button>
+          <button class="cmd-pill" data-cmd="sync --orbital">sync --orbital</button>
+          <button class="cmd-pill" data-cmd="boost --vector">boost --vector</button>
+          <button class="cmd-pill" data-cmd="clear">clear</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+<script>
+  const notifyParent = (label) => {
+    try {
+      window.parent.postMessage({ type: 'P95_DEMO_EVENT', demo: 'cyberpunk', label }, '*');
+    } catch (_) {}
+  };
+
+  const modeStats = {
+    stealth: { latency: '0.42ms', thrust: '94.8%', color: '#00f0ff' },
+    overdrive: { latency: '0.18ms', thrust: '128.4%', color: '#ff007a' },
+    quantum: { latency: '0.03ms', thrust: '99.9%', color: '#b8ff00' },
+  };
+  let activeColor = modeStats.stealth.color;
+
+  const termOut = document.getElementById('term-out');
+  const log = (msg, cls = 'ok') => {
+    const t = new Date().toTimeString().slice(3, 8);
+    const div = document.createElement('div');
+    div.innerHTML = `<span class="${cls}">[${t}]</span> ${msg}`;
+    termOut.appendChild(div);
+    termOut.scrollTop = termOut.scrollHeight;
+  };
+
+  // Mode switcher
+  document.querySelectorAll('.mode-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mode = btn.dataset.mode;
+      document.body.dataset.mode = mode;
+      activeColor = modeStats[mode].color;
+      document.getElementById('val-latency').textContent = modeStats[mode].latency;
+      document.getElementById('val-thrust').textContent = modeStats[mode].thrust;
+      log(`SWITCHED FLIGHT PROFILE → ${mode.toUpperCase()}`, mode === 'overdrive' ? 'warn' : 'ok');
+      notifyParent(`Mode switched to ${mode.toUpperCase()}`);
+    });
+  });
+
+  // Module toggles
+  const updateNodeCount = () => {
+    const onCount = document.querySelectorAll('.mod-item.on').length;
+    document.getElementById('val-nodes').textContent = `${onCount} / 3`;
+  };
+  document.querySelectorAll('.mod-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      item.classList.toggle('on');
+      const state = item.classList.contains('on') ? 'ENGAGED' : 'STANDBY';
+      log(`${item.dataset.mod} → ${state}`, state === 'ENGAGED' ? 'ok' : 'warn');
+      updateNodeCount();
+      notifyParent(`${item.dataset.mod}: ${state}`);
+    });
+  });
+
+  // Quick command pills
+  document.querySelectorAll('.cmd-pill').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const cmd = pill.dataset.cmd;
+      if (cmd === 'clear') {
+        termOut.innerHTML = '';
+        log('TERMINAL BUFFER PURGED');
+      } else if (cmd === 'diag --thermal') {
+        log('CORE TEMP: 31.4°C // CRYO LOOP NOMINAL');
+      } else if (cmd === 'sync --orbital') {
+        log('LOCKED 14 LEO SATELLITES // DRIFT 0.0002s');
+      } else if (cmd === 'boost --vector') {
+        log('VECTOR THRUSTERS PRIMED // +34% ACCELERATION', 'warn');
+      }
+      notifyParent(`Executed "${cmd}"`);
+    });
+  });
+
+  document.getElementById('btn-ping').addEventListener('click', () => {
+    log('PINGING ORBITAL ARRAY... RTT 0.39ms [OK]');
+    blips.push({ x: (Math.random() - 0.5) * 160, y: (Math.random() - 0.5) * 160, life: 1 });
+    notifyParent('Satellite array pinged');
+  });
+
+  document.getElementById('btn-scan').addEventListener('click', () => {
+    log('FULL LIDAR TOPOGRAPHY SWEEP INITIATED', 'warn');
+    sweepBoost = 0.14;
+    notifyParent('LiDAR sweep triggered');
+  });
+
+  // Live Radar Canvas
+  const canvas = document.getElementById('radar');
+  const ctx = canvas.getContext('2d');
+  const coordsEl = document.getElementById('radar-coords');
+  let angle = 0;
+  let sweepBoost = 0;
+  const blips = [
+    { x: 42, y: -38, life: 1 },
+    { x: -55, y: 24, life: 0.85 },
+    { x: 18, y: 60, life: 0.7 },
+  ];
+
+  canvas.addEventListener('click', (e) => {
+    const r = canvas.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * canvas.width - canvas.width / 2;
+    const y = ((e.clientY - r.top) / r.height) * canvas.height - canvas.height / 2;
+    blips.push({ x, y, life: 1.2 });
+    const az = ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+    coordsEl.textContent = `AZ ${az.toFixed(1)}°`;
+    log(`WAYPOINT LOCKED AT AZ ${az.toFixed(1)}°`);
+    notifyParent(`Radar waypoint locked (${az.toFixed(0)}°)`);
+  });
+
+  function drawRadar() {
+    const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2, rad = 112;
+    ctx.clearRect(0, 0, w, h);
+
+    // Concentric rings
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.lineWidth = 1;
+    [38, 75, rad].forEach((r) => {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    // Crosshairs
+    ctx.beginPath();
+    ctx.moveTo(cx - rad, cy); ctx.lineTo(cx + rad, cy);
+    ctx.moveTo(cx, cy - rad); ctx.lineTo(cx, cy + rad);
+    ctx.stroke();
+
+    // Sweep wedge
+    const grad = ctx.createConicGradient(angle - 0.9, cx, cy);
+    grad.addColorStop(0, 'transparent');
+    grad.addColorStop(0.14, activeColor + '55');
+    grad.addColorStop(0.16, 'transparent');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Sweep line
+    ctx.strokeStyle = activeColor;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(angle) * rad, cy + Math.sin(angle) * rad);
+    ctx.stroke();
+
+    // Blips
+    for (let i = blips.length - 1; i >= 0; i--) {
+      const b = blips[i];
+      ctx.fillStyle = activeColor;
+      ctx.globalAlpha = Math.min(1, b.life);
+      ctx.beginPath();
+      ctx.arc(cx + b.x, cy + b.y, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = activeColor;
+      ctx.beginPath();
+      ctx.arc(cx + b.x, cy + b.y, 8 + (1.2 - b.life) * 10, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      if (blips.length > 6) {
+        b.life -= 0.008;
+        if (b.life <= 0) blips.splice(i, 1);
+      }
+    }
+
+    angle += 0.032 + sweepBoost;
+    sweepBoost *= 0.94;
+    requestAnimationFrame(drawRadar);
+  }
+  drawRadar();
+</script>
+</body>
+</html>
