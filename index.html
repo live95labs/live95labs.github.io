@@ -85,10 +85,10 @@
           <aside class="win-frame" aria-label="Live95Labs Windows 9x UI Builds">
             <div class="win-bar">
               <span class="win-bar-title">■ C:\LIVE95LABS\WIN9X_BUILDS.EXE</span>
-              <span class="win-bar-controls" aria-hidden="true">
-                <span class="win-glyph">_</span>
-                <span class="win-glyph">□</span>
-                <span class="win-glyph">×</span>
+              <span class="win-bar-controls">
+                <button class="win-glyph" type="button" data-win-action="min" title="Minimize to booking dock" aria-label="Minimize window">_</button>
+                <button class="win-glyph" type="button" data-win-action="restore" title="Restore window" aria-label="Restore window">□</button>
+                <span class="win-glyph" aria-hidden="true">×</span>
               </span>
             </div>
 
@@ -474,10 +474,10 @@
         <div class="win-frame reveal">
           <div class="win-bar">
             <span class="win-bar-title">■ C:\LIVE95LABS\SERVICES_CATALOG.EXE</span>
-            <span class="win-bar-controls" aria-hidden="true">
-              <span class="win-glyph">_</span>
-              <span class="win-glyph">□</span>
-              <span class="win-glyph">×</span>
+            <span class="win-bar-controls">
+              <button class="win-glyph" type="button" data-win-action="min" title="Minimize to booking dock" aria-label="Minimize window">_</button>
+              <button class="win-glyph" type="button" data-win-action="restore" title="Restore window" aria-label="Restore window">□</button>
+              <span class="win-glyph" aria-hidden="true">×</span>
             </span>
           </div>
 
@@ -518,10 +518,10 @@
           <div class="win-frame">
             <div class="win-bar">
               <span class="win-bar-title">■ SCOPE_CONFIGURATOR.EXE</span>
-              <span class="win-bar-controls" aria-hidden="true">
-                <span class="win-glyph">_</span>
-                <span class="win-glyph">□</span>
-                <span class="win-glyph">×</span>
+              <span class="win-bar-controls">
+                <button class="win-glyph" type="button" data-win-action="min" title="Minimize to booking dock" aria-label="Minimize window">_</button>
+                <button class="win-glyph" type="button" data-win-action="restore" title="Restore window" aria-label="Restore window">□</button>
+                <span class="win-glyph" aria-hidden="true">×</span>
               </span>
             </div>
 
@@ -612,7 +612,10 @@
           <aside class="win-frame est-summary" aria-label="Estimated project scope">
             <div class="win-bar">
               <span class="win-bar-title">■ ESTIMATE_READOUT.SYS</span>
-              <span class="win-bar-controls" aria-hidden="true"><span class="win-glyph">□</span></span>
+              <span class="win-bar-controls">
+                <button class="win-glyph" type="button" data-win-action="min" title="Minimize to booking dock" aria-label="Minimize window">_</button>
+                <button class="win-glyph" type="button" data-win-action="restore" title="Restore window" aria-label="Restore window">□</button>
+              </span>
             </div>
             <div class="sum-body">
               <div class="sum-price" id="est-price">$3,700 – $4,600</div>
@@ -645,10 +648,10 @@
         <div class="win-frame reveal">
           <div class="win-bar">
             <span class="win-bar-title">■ AGENCY_PARTNERS.TXT</span>
-            <span class="win-bar-controls" aria-hidden="true">
-              <span class="win-glyph">_</span>
-              <span class="win-glyph">□</span>
-              <span class="win-glyph">×</span>
+            <span class="win-bar-controls">
+              <button class="win-glyph" type="button" data-win-action="min" title="Minimize to booking dock" aria-label="Minimize window">_</button>
+              <button class="win-glyph" type="button" data-win-action="restore" title="Restore window" aria-label="Restore window">□</button>
+              <span class="win-glyph" aria-hidden="true">×</span>
             </span>
           </div>
           <div class="agency-body">
@@ -688,7 +691,10 @@
             <div class="win-frame">
               <div class="win-bar">
                 <span class="win-bar-title">■ CALL_AGENDA.TXT</span>
-                <span class="win-bar-controls" aria-hidden="true"><span class="win-glyph">_</span></span>
+                <span class="win-bar-controls">
+                  <button class="win-glyph" type="button" data-win-action="min" title="Minimize to booking dock" aria-label="Minimize window">_</button>
+                  <button class="win-glyph" type="button" data-win-action="restore" title="Restore window" aria-label="Restore window">□</button>
+                </span>
               </div>
               <div class="disc-card-body">
                 <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:4px;">What happens in 30 minutes</h3>
@@ -728,10 +734,10 @@
           <div class="win-frame">
             <div class="win-bar">
               <span class="win-bar-title">■ DISCOVERY_BOOKING.EXE — LIVE95LABS</span>
-              <span class="win-bar-controls" aria-hidden="true">
-                <span class="win-glyph">_</span>
-                <span class="win-glyph">□</span>
-                <span class="win-glyph">×</span>
+              <span class="win-bar-controls">
+                <button class="win-glyph" type="button" data-win-action="min" title="Minimize to booking dock" aria-label="Minimize window">_</button>
+                <button class="win-glyph" type="button" data-win-action="restore" title="Restore window" aria-label="Restore window">□</button>
+                <span class="win-glyph" aria-hidden="true">×</span>
               </span>
             </div>
 
@@ -823,6 +829,16 @@
       </div>
     </section>
   </main>
+
+  <!-- Right Floating Call Bubble (Populated when any Win9x window is minimized) -->
+  <aside class="call-bubble" id="floating-call-dock" aria-label="Minimized window quick booking bubble">
+    <div class="cb-meta">
+      <span class="cb-status"><span class="live-dot"></span>MINIMIZED</span>
+      <span class="cb-win" id="cb-win-name">WIN9X_BUILDS.EXE</span>
+    </div>
+    <a href="#discovery" class="cb-book" id="cb-book-btn" data-cursor="BOOK">BOOK A CALL →</a>
+    <button class="cb-restore" id="cb-restore-btn" type="button" title="Restore minimized window">RESTORE ↗</button>
+  </aside>
 
   <footer>
     <div class="container footer-row">

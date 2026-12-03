@@ -1033,3 +1033,89 @@ document.getElementById('download-ics-btn').addEventListener('click', () => {
   URL.revokeObjectURL(url);
   sound.click();
 });
+
+// ============================================================================
+// 9. WIN9X WINDOW MINIMIZE → RIGHT FLOATING CALL BUBBLE
+// ============================================================================
+const callDock = document.getElementById('floating-call-dock');
+const cbWinName = document.getElementById('cb-win-name');
+const cbRestoreBtn = document.getElementById('cb-restore-btn');
+const cbBookBtn = document.getElementById('cb-book-btn');
+const minimizedStack = [];
+
+function getWindowLabel(winEl) {
+  const raw = winEl.querySelector('.win-bar-title')?.textContent || 'WINDOW.EXE';
+  const cleaned = raw.replace(/^■\s*/, '').replace(/^C:\\LIVE95LABS\\/i, '').split('—')[0].trim();
+  return cleaned || 'WINDOW.EXE';
+}
+
+function syncCallDock() {
+  if (!callDock) return;
+  if (minimizedStack.length === 0) {
+    callDock.classList.remove('show');
+    return;
+  }
+  const latest = minimizedStack[minimizedStack.length - 1];
+  const label = getWindowLabel(latest);
+  cbWinName.textContent = minimizedStack.length > 1 ? `${label} (+${minimizedStack.length - 1})` : label;
+  callDock.classList.add('show');
+}
+
+function minimizeWindow(winEl) {
+  if (!winEl || winEl.classList.contains('minimized')) return;
+  winEl.classList.add('minimized');
+  const idx = minimizedStack.indexOf(winEl);
+  if (idx !== -1) minimizedStack.splice(idx, 1);
+  minimizedStack.push(winEl);
+  syncCallDock();
+  sound.click();
+}
+
+function restoreWindow(winEl) {
+  if (!winEl) return;
+  winEl.classList.remove('minimized');
+  const idx = minimizedStack.indexOf(winEl);
+  if (idx !== -1) minimizedStack.splice(idx, 1);
+  syncCallDock();
+  sound.tick();
+}
+
+document.querySelectorAll('[data-win-action="min"]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const winEl = btn.closest('.win-frame');
+    if (!winEl) return;
+    if (winEl.classList.contains('minimized')) {
+      restoreWindow(winEl);
+    } else {
+      minimizeWindow(winEl);
+    }
+  });
+});
+
+document.querySelectorAll('[data-win-action="restore"]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const winEl = btn.closest('.win-frame');
+    if (winEl && winEl.classList.contains('minimized')) {
+      restoreWindow(winEl);
+    }
+  });
+});
+
+if (cbRestoreBtn) {
+  cbRestoreBtn.addEventListener('click', () => {
+    const latest = minimizedStack[minimizedStack.length - 1];
+    if (!latest) return;
+    restoreWindow(latest);
+    latest.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+
+if (cbBookBtn) {
+  cbBookBtn.addEventListener('click', () => {
+    const bookingWin = document.getElementById('booking-form')?.closest('.win-frame');
+    if (bookingWin && bookingWin.classList.contains('minimized')) {
+      restoreWindow(bookingWin);
+    }
+    sound.chime();
+  });
+}
