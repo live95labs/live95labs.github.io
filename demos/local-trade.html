@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>APEX RIGGING CO. // Commercial Crane &amp; Heavy Rigging — Denver, CO</title>
+<meta name="description" content="24/7 commercial crane rental, machinery rigging, and industrial hauling across Denver and the Colorado Front Range. OSHA certified crews and rapid site dispatch." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<script type="application/ld+json" id="ld-json-source">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Apex Rigging Co.",
+  "url": "https://apexrigging.example/denver-co/",
+  "telephone": "+1-303-555-0195",
+  "priceRange": "$$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "4820 Brighton Blvd, Suite B",
+    "addressLocality": "Denver",
+    "addressRegion": "CO",
+    "postalCode": "80216",
+    "addressCountry": "US"
+  },
+  "areaServed": ["Denver, CO", "Aurora, CO", "Boulder, CO", "Colorado Springs, CO"],
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens": "00:00",
+    "closes": "23:59"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Industrial Rigging & Crane Services",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Commercial Crane Dispatch" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Heavy Machinery Rigging & Plant Relocation" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "HVAC & Rooftop Steel Hoisting" } }
+    ]
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #f4f3ef;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --amber: #f59e0b;
+    --amber-dark: #d97706;
+    --line: #0f172a;
+    --line-soft: rgba(15, 23, 42, 0.16);
+    --green: #059669;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, Helvetica Neue, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Swiss Top Utility Header */
+  .topbar {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr auto auto;
+    border-bottom: 2px solid var(--line);
+    background: var(--surface);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+  }
+  .topbar > * {
+    padding: 12px 16px;
+    border-right: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .topbar > *:last-child { border-right: none; padding: 0; }
+
+  .brand {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 0.92rem;
+    letter-spacing: 0.04em;
+  }
+  .brand-sq {
+    width: 14px;
+    height: 14px;
+    background: var(--amber);
+    border: 2px solid var(--ink);
+    flex-shrink: 0;
+  }
+
+  .seo-toggle-btn {
+    border: none;
+    background: var(--ink);
+    color: #00f5d4;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 12px 16px;
+    cursor: pointer;
+    height: 100%;
+    transition: background 0.16s, color 0.16s;
+  }
+  .seo-toggle-btn:hover,
+  .seo-toggle-btn.active {
+    background: #008080;
+    color: #ffffff;
+  }
+
+  .call-top-link {
+    background: var(--amber);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    padding: 12px 18px;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .call-top-link:hover { background: var(--amber-dark); color: #fff; }
+
+  /* Above-the-fold Split Hero */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    border-bottom: 2px solid var(--line);
+  }
+  .hero-left {
+    padding: 28px 24px;
+    border-right: 2px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .trust-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--green);
+    text-transform: uppercase;
+  }
+  .trust-dot {
+    width: 8px; height: 8px;
+    background: var(--green);
+    display: inline-block;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 3.6vw, 2.95rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+  .lead {
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 48ch;
+  }
+
+  .cta-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn-call {
+    background: var(--ink);
+    color: #ffffff;
+    border: 2px solid var(--ink);
+    padding: 13px 20px;
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.16s, color 0.16s;
+  }
+  .btn-call:hover { background: var(--amber); color: var(--ink); }
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    padding: 13px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-outline:hover { background: var(--ink); color: #fff; }
+
+  .proof-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .proof-cell {
+    padding: 10px 12px;
+    border-right: 1px solid var(--line);
+  }
+  .proof-cell:last-child { border-right: none; }
+  .proof-val { font-weight: 800; font-size: 1rem; }
+  .proof-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--muted); margin-top: 2px; }
+
+  /* Right: Compact Fast-Quote Lead Form */
+  .quote-box {
+    padding: 24px;
+    background: var(--surface);
+  }
+  .quote-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid var(--line);
+  }
+  .quote-head h2 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .eta-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    font-weight: 700;
+    padding: 3px 7px;
+    background: var(--amber);
+    border: 1px solid var(--ink);
+  }
+  .q-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .q-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+  .q-field label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .q-field input,
+  .q-field select {
+    border: 1.5px solid var(--line);
+    padding: 9px 10px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .btn-quote {
+    width: 100%;
+    background: var(--amber);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    padding: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .btn-quote:hover { background: var(--ink); color: #fff; }
+  .quote-ok {
+    display: none;
+    padding: 16px;
+    border: 2px solid var(--green);
+    background: #ecfdf5;
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+  .quote-ok.show { display: block; }
+
+  /* Lower Hub-and-Spoke Service & Area Matrix */
+  .services-band {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 2px solid var(--line);
+  }
+  .srv-col {
+    padding: 18px 20px;
+    border-right: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .srv-col:last-child { border-right: none; }
+  .srv-idx {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--amber-dark);
+    margin-bottom: 6px;
+  }
+  .srv-col h2 {
+    font-size: 0.98rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+  }
+  .srv-col p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.48;
+  }
+
+  /* Live SEO / JSON-LD Inspector Overlay */
+  .seo-overlay {
+    position: fixed;
+    inset: 46px 0 0 0;
+    z-index: 40;
+    background: #041315;
+    color: #f0f5f5;
+    display: none;
+    grid-template-columns: 0.9fr 1.1fr;
+    border-top: 2px solid #00f5d4;
+    overflow-y: auto;
+  }
+  .seo-overlay.open { display: grid; }
+  .seo-pane {
+    padding: 20px 22px;
+    border-right: 1px solid rgba(0, 245, 212, 0.25);
+  }
+  .seo-pane:last-child { border-right: none; }
+  .seo-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #00f5d4;
+    margin-bottom: 12px;
+  }
+  .tree-list {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    margin-bottom: 18px;
+  }
+  .tree-list li {
+    padding: 8px 10px;
+    border: 1px solid rgba(0, 245, 212, 0.25);
+    background: rgba(0, 128, 128, 0.14);
+  }
+  .tree-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    margin-right: 8px;
+    background: #ff3cac;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.64rem;
+  }
+  .tree-tag.h2 { background: #008080; }
+  .route-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .route-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    padding: 4px 8px;
+    border: 1px solid rgba(0, 245, 212, 0.35);
+    color: #00f5d4;
+  }
+  pre#json-out {
+    background: #020b0c;
+    border: 1px solid rgba(0, 245, 212, 0.32);
+    padding: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    line-height: 1.5;
+    color: #d6f5f2;
+    overflow-x: auto;
+    max-height: 410px;
+  }
+  .seo-copy-btn {
+    border: 1px solid #00f5d4;
+    background: #00f5d4;
+    color: #041315;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 760px) {
+    .topbar { grid-template-columns: 1fr auto; }
+    .topbar > div:nth-child(2), .topbar > div:nth-child(4) { display: none; }
+    .hero-grid, .services-band, .seo-overlay { grid-template-columns: 1fr; }
+    .hero-left, .srv-col, .seo-pane { border-right: none; border-bottom: 2px solid var(--line); }
+    .q-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-sq"></span>
+      APEX RIGGING CO.
+    </div>
+    <div>DENVER &amp; FRONT RANGE · 24/7 DISPATCH</div>
+    <div style="padding:0;">
+      <button class="seo-toggle-btn" id="seo-toggle" type="button">INSPECT SEO / JSON-LD</button>
+    </div>
+    <div>
+      <a class="call-top-link" href="tel:+13035550195" id="top-call">☎ (303) 555-0195</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-grid">
+      <div class="hero-left">
+        <div>
+          <div class="trust-kicker"><span class="trust-dot"></span>OSHA CERTIFIED · LICENSED &amp; BONDED · GOOGLE MAP PACK #1</div>
+          <h1 style="margin-top:10px;">Commercial Crane &amp; Heavy Rigging in Denver, CO.</h1>
+        </div>
+        <p class="lead">
+          Zero-downtime machinery relocation, rooftop HVAC hoisting, and heavy steel rigging across Denver, Aurora, and Boulder. Direct dispatch with crane operators on call 24/7.
+        </p>
+
+        <div class="cta-bar">
+          <a class="btn-call" href="tel:+13035550195" id="hero-call">☎ CALL DISPATCH: (303) 555-0195</a>
+          <button class="btn-outline" id="inline-seo-btn" type="button">VIEW LIVE JSON-LD ↗</button>
+        </div>
+
+        <div class="proof-strip">
+          <div class="proof-cell">
+            <div class="proof-val">4.9 ★ (184)</div>
+            <div class="proof-lbl">GOOGLE REVIEWS</div>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-val">&lt; 45 MIN</div>
+            <div class="proof-lbl">QUOTE RESPONSE</div>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-val">250 TON</div>
+            <div class="proof-lbl">MAX LIFT CAPACITY</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="quote-box">
+        <div class="quote-head">
+          <h2>Request a Fast Lift Quote</h2>
+          <span class="eta-tag">SAME-DAY ESTIMATE</span>
+        </div>
+
+        <form id="quote-form">
+          <div class="q-grid">
+            <div class="q-field">
+              <label for="q-name">CONTACT NAME *</label>
+              <input id="q-name" type="text" placeholder="Jordan Hayes" required />
+            </div>
+            <div class="q-field">
+              <label for="q-phone">PHONE NUMBER *</label>
+              <input id="q-phone" type="tel" placeholder="(303) 555-0142" required />
+            </div>
+          </div>
+
+          <div class="q-grid">
+            <div class="q-field">
+              <label for="q-service">SERVICE NEEDED</label>
+              <select id="q-service">
+                <option>Commercial Crane Dispatch</option>
+                <option>Heavy Machinery Rigging</option>
+                <option>Rooftop HVAC Hoisting</option>
+                <option>Plant Relocation &amp; Hauling</option>
+              </select>
+            </div>
+            <div class="q-field">
+              <label for="q-area">JOBSITE CITY</label>
+              <select id="q-area">
+                <option>Denver, CO</option>
+                <option>Aurora, CO</option>
+                <option>Boulder, CO</option>
+                <option>Colorado Springs, CO</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn-quote" type="submit">GET DISPATCH QUOTE →</button>
+        </form>
+
+        <div class="quote-ok" id="quote-ok">
+          <strong>Dispatch Request Logged (GA4 Event: <code>generate_lead</code>)</strong><br />
+          Our Denver lift coordinator will call <strong id="ok-phone"></strong> within 45 minutes regarding <strong id="ok-srv"></strong>.
+          <div style="margin-top:10px;">
+            <button class="btn-outline" id="quote-reset" type="button" style="padding:7px 12px;">NEW QUOTE</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="services-band">
+      <article class="srv-col">
+        <div class="srv-idx">01 // /SERVICES/CRANE-DISPATCH</div>
+        <h2>Commercial Crane Rental</h2>
+        <p>All-terrain hydraulic cranes (40–250 ton) with NCCCO-certified operators and full lift planning.</p>
+      </article>
+      <article class="srv-col">
+        <div class="srv-idx">02 // /SERVICES/MACHINERY-RIGGING</div>
+        <h2>Heavy Machinery Rigging</h2>
+        <p>Precision gantry lifts, CNC millwrighting, and turnkey factory equipment moves across Colorado.</p>
+      </article>
+      <article class="srv-col">
+        <div class="srv-idx">03 // /SERVICES/HVAC-HOISTING</div>
+        <h2>Rooftop HVAC &amp; Steel Hoists</h2>
+        <p>Weekend and off-hours downtown Denver crane picks with full street-closure permitting.</p>
+      </article>
+    </section>
+  </main>
+
+  <!-- Live Semantic SEO & JSON-LD Inspector Overlay -->
+  <section class="seo-overlay" id="seo-overlay" aria-label="Live SEO and JSON-LD Inspector">
+    <div class="seo-pane">
+      <div class="seo-kicker">● SEMANTIC DOM HIERARCHY &amp; HUB-AND-SPOKE ROUTES</div>
+      <ul class="tree-list">
+        <li><span class="tree-tag">H1</span>Commercial Crane &amp; Heavy Rigging in Denver, CO.</li>
+        <li><span class="tree-tag h2">H2</span>Request a Fast Lift Quote (Above-the-Fold Conversion)</li>
+        <li><span class="tree-tag h2">H2</span>Commercial Crane Rental → <code>/services/crane-dispatch</code></li>
+        <li><span class="tree-tag h2">H2</span>Heavy Machinery Rigging → <code>/services/machinery-rigging</code></li>
+        <li><span class="tree-tag h2">H2</span>Rooftop HVAC &amp; Steel Hoists → <code>/services/hvac-hoisting</code></li>
+      </ul>
+
+      <div class="seo-kicker">● 3-LAYER SEARCH CAPTURE ARCHITECTURE</div>
+      <div class="route-pills">
+        <span class="route-pill">AI OVERVIEW: ENTITY-FIRST</span>
+        <span class="route-pill">MAP PACK: NAP CONSISTENT</span>
+        <span class="route-pill">ORGANIC: /LOCATIONS/DENVER-CO</span>
+        <span class="route-pill">GA4: click_to_call + generate_lead</span>
+      </div>
+    </div>
+
+    <div class="seo-pane">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div class="seo-kicker" style="margin-bottom:0;">● VALIDATED JSON-LD (LOCALBUSINESS + SERVICE)</div>
+        <button class="seo-copy-btn" id="copy-json-btn" type="button">COPY JSON-LD</button>
+      </div>
+      <pre id="json-out"></pre>
+    </div>
+  </section>
+
+<script>
+  const notifyParent = (label) => {
+    try {
+      window.parent.postMessage({ type: 'P95_DEMO_EVENT', demo: 'local-trade', label }, '*');
+    } catch (_) {}
+  };
+
+  // Populate live JSON-LD inspector directly from the real <script type="application/ld+json">
+  const rawJson = document.getElementById('ld-json-source').textContent.trim();
+  document.getElementById('json-out').textContent = rawJson;
+
+  const overlay = document.getElementById('seo-overlay');
+  const toggleBtn = document.getElementById('seo-toggle');
+
+  function toggleSeoOverlay() {
+    const open = overlay.classList.toggle('open');
+    toggleBtn.classList.toggle('active', open);
+    toggleBtn.textContent = open ? 'CLOSE SEO INSPECTOR' : 'INSPECT SEO / JSON-LD';
+    notifyParent(open ? 'Opened Live SEO / JSON-LD Inspector' : 'Closed SEO Inspector');
+  }
+
+  toggleBtn.addEventListener('click', toggleSeoOverlay);
+  document.getElementById('inline-seo-btn').addEventListener('click', toggleSeoOverlay);
+
+  const copyJsonBtn = document.getElementById('copy-json-btn');
+  copyJsonBtn.addEventListener('click', () => {
+    navigator.clipboard?.writeText(rawJson).catch(() => {});
+    copyJsonBtn.textContent = 'COPIED ✓';
+    notifyParent('Copied LocalBusiness JSON-LD schema');
+    setTimeout(() => { copyJsonBtn.textContent = 'COPY JSON-LD'; }, 1200);
+  });
+
+  // Track click-to-call telemetry
+  ['top-call', 'hero-call'].forEach((id) => {
+    document.getElementById(id).addEventListener('click', () => {
+      notifyParent('GA4 Event fired: click_to_call (+1-303-555-0195)');
+    });
+  });
+
+  // Fast quote form
+  const form = document.getElementById('quote-form');
+  const okBox = document.getElementById('quote-ok');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const phone = document.getElementById('q-phone').value.trim();
+    const srv = document.getElementById('q-service').value;
+    document.getElementById('ok-phone').textContent = phone;
+    document.getElementById('ok-srv').textContent = srv;
+    form.style.display = 'none';
+    okBox.classList.add('show');
+    notifyParent(`GA4 Event fired: generate_lead (${srv})`);
+  });
+  document.getElementById('quote-reset').addEventListener('click', () => {
+    okBox.classList.remove('show');
+    form.style.display = '';
+    form.reset();
+  });
+</script>
+</body>
+</html>

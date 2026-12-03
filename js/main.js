@@ -343,6 +343,22 @@ const DEMOS = {
     fonts: '<strong>Bricolage Grotesque + Space Grotesk</strong>Expressive chunky display built for high-energy consumer brands.',
     fit: '<strong>Best For:</strong>Consumer Apps, D2C Drops, Creator Brands, SaaS Challengers & Community Platforms.',
   },
+  localtrade: {
+    file: './demos/local-trade.html',
+    url: 'https://live95labs.github.io/demos/apex-rigging-co',
+    accent: '#f59e0b',
+    name: 'APEX RIGGING CO. // LOCAL TRADE',
+    selectVal: 'Local Trade / B2B Lead-Gen',
+    desc: 'High-converting Swiss local-service architecture engineered for Google AI Overviews, Organic, and Map Pack capture—with click-to-call telemetry, fast-quote lead form, and live JSON-LD inspector.',
+    swatches: [
+      { name: 'Stone', hex: '#F4F3EF' },
+      { name: 'Steel', hex: '#0F172A' },
+      { name: 'Safety', hex: '#F59E0B' },
+      { name: 'Verify', hex: '#059669' },
+    ],
+    fonts: '<strong>Inter ExtraBold + JetBrains Mono</strong>Immediate above-the-fold scannability paired with structured local dispatch data.',
+    fit: '<strong>Best For:</strong>Commercial Trades, Contractors, Industrial Services, Multi-Location B2B & Local SEO Retainers.',
+  },
 };
 
 let currentDemoKey = 'lyricslive';
@@ -584,7 +600,7 @@ document.querySelectorAll('.tok-btn').forEach((btn) => {
 // 7. INTERACTIVE SCOPE & INVESTMENT ESTIMATOR
 // ============================================================================
 const estState = {
-  type: { label: 'Flagship Landing Page', price: 2250, weeks: 2, val: 'landing' },
+  type: { label: 'Flagship Landing Page', price: 2250, weeks: 2, val: 'landing', mode: 'fixed' },
   tier: { label: 'Win9x / Kinetic Editorial', mult: 1.25, extraWeeks: 1, val: 'kinetic' },
   speed: { label: 'Standard Sprint', mult: 1, speedMult: 1, val: 'standard' },
   addons: new Map([['Design System & Tokens', { price: 900, weeks: 1 }]]),
@@ -593,24 +609,41 @@ const estState = {
 let latestScopeSummary = '';
 
 function recalcEstimate() {
-  let addonPrice = 0;
-  let addonWeeks = 0;
-  estState.addons.forEach((v) => {
-    addonPrice += v.price;
-    addonWeeks += v.weeks;
-  });
+  const addonNames = [...estState.addons.keys()];
+  const isRetainer = estState.type.val === 'retainer' || estState.type.mode === 'retainer';
 
-  const base = (estState.type.price * estState.tier.mult + addonPrice) * estState.speed.mult;
-  const low = Math.round(base / 100) * 100;
-  const high = Math.round((base * 1.24) / 100) * 100;
+  let priceText = '';
+  let timeText = '';
 
-  const rawWeeks = (estState.type.weeks + estState.tier.extraWeeks + addonWeeks) * estState.speed.speedMult;
-  const wMin = Math.max(1, Math.round(rawWeeks));
-  const wMax = wMin + 1;
+  if (isRetainer) {
+    priceText = 'CUSTOM / MONTHLY RETAINER';
+    timeText = 'ON-DEMAND SPRINT';
+  } else {
+    let addonPrice = 0;
+    let addonWeeks = 0;
+    estState.addons.forEach((v) => {
+      addonPrice += Number(v.price) || 0;
+      addonWeeks += Number(v.weeks) || 0;
+    });
 
-  const fmt = (n) => '$' + n.toLocaleString('en-US');
-  const priceText = `${fmt(low)} – ${fmt(high)}`;
-  const timeText = `${wMin} – ${wMax} Weeks`;
+    const basePrice = Number(estState.type.price) || 0;
+    const tierMult = Number(estState.tier.mult) || 1;
+    const speedMultPrice = Number(estState.speed.mult) || 1;
+    const base = (basePrice * tierMult + addonPrice) * speedMultPrice;
+    const low = Math.max(500, Math.round(base / 100) * 100);
+    const high = Math.max(low + 200, Math.round((base * 1.24) / 100) * 100);
+
+    const baseWeeks = Number(estState.type.weeks) || 1;
+    const tierWeeks = Number(estState.tier.extraWeeks) || 0;
+    const speedMultTime = Number(estState.speed.speedMult) || 1;
+    const rawWeeks = (baseWeeks + tierWeeks + addonWeeks) * speedMultTime;
+    const wMin = Math.max(1, Math.round(rawWeeks));
+    const wMax = wMin + 1;
+
+    const fmt = (n) => '$' + n.toLocaleString('en-US');
+    priceText = `${fmt(low)} – ${fmt(high)}`;
+    timeText = `${wMin} – ${wMax} Weeks`;
+  }
 
   document.getElementById('est-price').textContent = priceText;
   document.getElementById('est-timeline').textContent = `ESTIMATED DELIVERY: ${timeText.toUpperCase()}`;
@@ -621,27 +654,60 @@ function recalcEstimate() {
 
   document.getElementById('sum-type').textContent = estState.type.label;
   document.getElementById('sum-tier').textContent = estState.tier.label;
-  document.getElementById('sum-speed').textContent = estState.speed.label;
-  const addonNames = [...estState.addons.keys()];
+  document.getElementById('sum-speed').textContent = isRetainer ? 'On-Demand Retainer' : estState.speed.label;
   document.getElementById('sum-addons').textContent = addonNames.length ? addonNames.join(', ') : 'None';
 
   const stacks = [];
-  if (estState.type.val === 'webapp') stacks.push('Next.js / React', 'TypeScript', 'Win9x / Swiss CSS');
-  else if (estState.type.val === 'commerce') stacks.push('Headless Commerce', 'Stripe', 'Edge Cache');
-  else stacks.push('Static / Astro / Next.js', 'Zero-Bloat ES Modules');
+  if (isRetainer) {
+    stacks.push('Lean Static / Astro', 'White-Label Pitch Builds', 'LocalBusiness JSON-LD', 'GA4 + GSC Auto-Reports');
+  } else if (estState.type.val === 'localseo') {
+    stacks.push('Hub-and-Spoke Static HTML', 'LocalBusiness JSON-LD', 'GA4 + GTM Events', 'GSC Reporting');
+  } else if (estState.type.val === 'webapp') {
+    stacks.push('Next.js / React', 'TypeScript', 'Win9x / Swiss CSS');
+  } else if (estState.type.val === 'commerce') {
+    stacks.push('Headless Commerce', 'Stripe', 'Edge Cache');
+  } else {
+    stacks.push('Static / Astro / Next.js', 'Zero-Bloat ES Modules');
+  }
 
   if (estState.tier.val === 'webgl' || estState.addons.has('Custom GLSL Shaders')) stacks.push('WebGL2 / GLSL');
   if (estState.addons.has('Win9x Interactive OS Mode')) stacks.push('Live95 Win9x Engine');
   if (estState.addons.has('Headless CMS')) stacks.push('Sanity CMS');
-  stacks.push('GitHub Pages / Edge CDN');
+  if (estState.addons.has('3-Layer Local SEO & JSON-LD Schema') && !stacks.includes('LocalBusiness JSON-LD')) {
+    stacks.push('LocalBusiness JSON-LD');
+  }
+  if (estState.addons.has('GA4 / GSC Setup & Automated Reporting') && !stacks.includes('GA4 + GTM Events')) {
+    stacks.push('GA4 + GSC Auto-Reports');
+  }
+  if (estState.addons.has('Existing Site Audit & 301 Redirect Map')) stacks.push('301 Redirect Map');
+  if (!isRetainer) stacks.push('GitHub Pages / Edge CDN');
 
   document.getElementById('est-stack').innerHTML = stacks
     .map((s) => `<span class="stack-tag">${s}</span>`)
     .join('');
 
-  latestScopeSummary = `${estState.type.label} · ${estState.tier.label} (${priceText}, ${timeText})${
-    addonNames.length ? ' + ' + addonNames.join(', ') : ''
-  }`;
+  latestScopeSummary = isRetainer
+    ? `${estState.type.label} (${priceText}, ${timeText})${addonNames.length ? ' + ' + addonNames.join(', ') : ''}`
+    : `${estState.type.label} · ${estState.tier.label} (${priceText}, ${timeText})${
+        addonNames.length ? ' + ' + addonNames.join(', ') : ''
+      }`;
+}
+
+function selectArchitectureCard(val) {
+  const typeGrid = document.querySelector('.choice-grid[data-group="type"]');
+  if (!typeGrid) return;
+  const target = typeGrid.querySelector(`.choice-card[data-val="${val}"]`);
+  if (!target) return;
+  typeGrid.querySelectorAll('.choice-card').forEach((c) => c.classList.remove('selected'));
+  target.classList.add('selected');
+  estState.type = {
+    val: target.dataset.val,
+    label: target.dataset.label,
+    price: Number(target.dataset.price) || 0,
+    weeks: Number(target.dataset.weeks) || 0,
+    mode: target.dataset.mode || 'fixed',
+  };
+  recalcEstimate();
 }
 
 document.querySelectorAll('.choice-grid').forEach((grid) => {
@@ -654,22 +720,23 @@ document.querySelectorAll('.choice-grid').forEach((grid) => {
         estState.type = {
           val: card.dataset.val,
           label: card.dataset.label,
-          price: Number(card.dataset.price),
-          weeks: Number(card.dataset.weeks),
+          price: Number(card.dataset.price) || 0,
+          weeks: Number(card.dataset.weeks) || 0,
+          mode: card.dataset.mode || 'fixed',
         };
       } else if (group === 'tier') {
         estState.tier = {
           val: card.dataset.val,
           label: card.dataset.label,
-          mult: Number(card.dataset.mult),
-          extraWeeks: Number(card.dataset.extraweeks),
+          mult: Number(card.dataset.mult) || 1,
+          extraWeeks: Number(card.dataset.extraweeks) || 0,
         };
       } else if (group === 'speed') {
         estState.speed = {
           val: card.dataset.val,
           label: card.dataset.label,
-          mult: Number(card.dataset.mult),
-          speedMult: Number(card.dataset.speedmult),
+          mult: Number(card.dataset.mult) || 1,
+          speedMult: Number(card.dataset.speedmult) || 1,
         };
       }
       recalcEstimate();
@@ -685,7 +752,7 @@ document.querySelectorAll('.addon-pill').forEach((pill) => {
       estState.addons.delete(name);
       pill.classList.remove('selected');
     } else {
-      estState.addons.set(name, { price: Number(pill.dataset.price), weeks: Number(pill.dataset.weeks) });
+      estState.addons.set(name, { price: Number(pill.dataset.price) || 0, weeks: Number(pill.dataset.weeks) || 0 });
       pill.classList.add('selected');
     }
     recalcEstimate();
@@ -700,13 +767,25 @@ const scopeBanner = document.getElementById('scope-banner');
 const scopeBannerText = document.getElementById('scope-banner-text');
 let attachedScope = '';
 
-document.getElementById('carry-scope-btn').addEventListener('click', () => {
-  attachedScope = latestScopeSummary;
+function attachScopeAndScroll(scopeText) {
+  attachedScope = scopeText;
   scopeBannerText.textContent = `ATTACHED SCOPE: ${attachedScope}`;
   scopeBanner.classList.remove('hidden');
   document.getElementById('discovery').scrollIntoView({ behavior: 'smooth' });
   sound.chime();
+}
+
+document.getElementById('carry-scope-btn').addEventListener('click', () => {
+  attachScopeAndScroll(latestScopeSummary);
 });
+
+const agencyCtaBtn = document.getElementById('agency-cta-btn');
+if (agencyCtaBtn) {
+  agencyCtaBtn.addEventListener('click', () => {
+    selectArchitectureCard('retainer');
+    attachScopeAndScroll(latestScopeSummary);
+  });
+}
 
 document.getElementById('clear-scope-btn').addEventListener('click', () => {
   attachedScope = '';
@@ -769,6 +848,7 @@ document.querySelectorAll('.slot-btn').forEach((btn) => {
 });
 updateDateTimeLabel();
 
+// TODO: Swap for studio email alias if desired
 const STUDIO_EMAIL = 'lyricswidget95@proton.me';
 const copyEmailBtn = document.getElementById('copy-email-btn');
 copyEmailBtn.addEventListener('click', () => {
