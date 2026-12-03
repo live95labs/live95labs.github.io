@@ -769,9 +769,10 @@ document.querySelectorAll('.slot-btn').forEach((btn) => {
 });
 updateDateTimeLabel();
 
+const STUDIO_EMAIL = 'lyricswidget95@proton.me';
 const copyEmailBtn = document.getElementById('copy-email-btn');
 copyEmailBtn.addEventListener('click', () => {
-  navigator.clipboard?.writeText('protocol95@live95labs.io').catch(() => {});
+  navigator.clipboard?.writeText(STUDIO_EMAIL).catch(() => {});
   copyEmailBtn.textContent = 'COPIED ✓';
   sound.tick();
   setTimeout(() => { copyEmailBtn.textContent = 'COPY EMAIL'; }, 1400);
@@ -779,6 +780,7 @@ copyEmailBtn.addEventListener('click', () => {
 
 const bookingForm = document.getElementById('booking-form');
 const bookingPass = document.getElementById('booking-pass');
+const mailtoBriefBtn = document.getElementById('mailto-brief-btn');
 let lastBooking = null;
 
 bookingForm.addEventListener('submit', (e) => {
@@ -786,13 +788,14 @@ bookingForm.addEventListener('submit', (e) => {
   const name = document.getElementById('f-name').value.trim();
   const email = document.getElementById('f-email').value.trim();
   const style = document.getElementById('f-style').value;
+  const siteUrl = document.getElementById('f-url').value.trim();
   const notes = document.getElementById('f-notes').value.trim();
   const ref = 'P95-' + Math.floor(1000 + Math.random() * 9000);
 
   const dateFmt = selectedDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
   const when = `${dateFmt} at ${selectedTime} (${tz})`;
 
-  lastBooking = { ref, name, email, style, notes, date: selectedDate, time: selectedTime, scope: attachedScope || 'Custom Discovery Scope' };
+  lastBooking = { ref, name, email, style, siteUrl, notes, date: selectedDate, time: selectedTime, scope: attachedScope || 'Custom Discovery Scope' };
 
   document.getElementById('pass-ref').textContent = `● MISSION BRIEF CONFIRMED // REF #${ref}`;
   document.getElementById('pass-name').textContent = name.split(' ')[0] || name;
@@ -800,6 +803,21 @@ bookingForm.addEventListener('submit', (e) => {
   document.getElementById('pass-when').textContent = when;
   document.getElementById('pass-style').textContent = style;
   document.getElementById('pass-scope').textContent = lastBooking.scope;
+
+  const subject = encodeURIComponent(`[PROTOCOL 95 // ${ref}] Discovery Call — ${name}`);
+  const body = encodeURIComponent(
+    [
+      `Reference: ${ref}`,
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Requested Slot: ${when}`,
+      `Favorite Aesthetic: ${style}`,
+      `Attached Scope: ${lastBooking.scope}`,
+      siteUrl ? `Current Site: ${siteUrl}` : '',
+      notes ? `\nProject Vision:\n${notes}` : '',
+    ].filter(Boolean).join('\n')
+  );
+  mailtoBriefBtn.href = `mailto:${STUDIO_EMAIL}?subject=${subject}&body=${body}`;
 
   bookingForm.style.display = 'none';
   scopeBanner.classList.add('hidden');
@@ -827,13 +845,14 @@ document.getElementById('download-ics-btn').addEventListener('click', () => {
     'VERSION:2.0',
     'PRODID:-//PROTOCOL 95 by Live95Labs//Discovery Call//EN',
     'BEGIN:VEVENT',
-    `UID:${lastBooking.ref}@live95labs.io`,
+    `UID:${lastBooking.ref}@live95labs.github.io`,
+    `ORGANIZER;CN=PROTOCOL 95 (Live95Labs):mailto:${STUDIO_EMAIL}`,
     `DTSTAMP:${toIcsDate(new Date())}`,
     `DTSTART:${toIcsDate(start)}`,
     `DTEND:${toIcsDate(end)}`,
     `SUMMARY:PROTOCOL 95 (Live95Labs) — 30-Min Web Design Discovery Call`,
-    `DESCRIPTION:Ref ${lastBooking.ref}\\nAesthetic: ${lastBooking.style}\\nScope: ${lastBooking.scope}`,
-    'LOCATION:PROTOCOL 95 Private Video Room (Link emailed)',
+    `DESCRIPTION:Ref ${lastBooking.ref}\\nAesthetic: ${lastBooking.style}\\nScope: ${lastBooking.scope}\\nContact: ${STUDIO_EMAIL}`,
+    'LOCATION:PROTOCOL 95 Private Video Room',
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n');
