@@ -1,0 +1,1309 @@
+{
+  "cover/cover_01.jpg": {
+    "folder": "cover",
+    "orig_w": 2048,
+    "orig_h": 1365,
+    "variants": {
+      "640": {
+        "path": "assets/webp/cover/cover_01-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 32858
+      },
+      "1200": {
+        "path": "assets/webp/cover/cover_01-1200w.webp",
+        "w": 1200,
+        "h": 800,
+        "bytes": 100190
+      },
+      "1920": {
+        "path": "assets/webp/cover/cover_01-1920w.webp",
+        "w": 1920,
+        "h": 1280,
+        "bytes": 207018
+      }
+    }
+  },
+  "property/property_01.jpg": {
+    "folder": "property",
+    "orig_w": 2048,
+    "orig_h": 1327,
+    "variants": {
+      "640": {
+        "path": "assets/webp/property/property_01-640w.webp",
+        "w": 640,
+        "h": 415,
+        "bytes": 33906
+      },
+      "1200": {
+        "path": "assets/webp/property/property_01-1200w.webp",
+        "w": 1200,
+        "h": 778,
+        "bytes": 128206
+      },
+      "1920": {
+        "path": "assets/webp/property/property_01-1920w.webp",
+        "w": 1920,
+        "h": 1244,
+        "bytes": 273556
+      }
+    }
+  },
+  "property/property_02.jpg": {
+    "folder": "property",
+    "orig_w": 2346,
+    "orig_h": 640,
+    "variants": {
+      "640": {
+        "path": "assets/webp/property/property_02-640w.webp",
+        "w": 640,
+        "h": 175,
+        "bytes": 25798
+      },
+      "1200": {
+        "path": "assets/webp/property/property_02-1200w.webp",
+        "w": 1200,
+        "h": 327,
+        "bytes": 84690
+      },
+      "1920": {
+        "path": "assets/webp/property/property_02-1920w.webp",
+        "w": 1920,
+        "h": 524,
+        "bytes": 169124
+      }
+    }
+  },
+  "property/property_03.jpg": {
+    "folder": "property",
+    "orig_w": 2154,
+    "orig_h": 640,
+    "variants": {
+      "640": {
+        "path": "assets/webp/property/property_03-640w.webp",
+        "w": 640,
+        "h": 190,
+        "bytes": 29402
+      },
+      "1200": {
+        "path": "assets/webp/property/property_03-1200w.webp",
+        "w": 1200,
+        "h": 357,
+        "bytes": 96066
+      },
+      "1920": {
+        "path": "assets/webp/property/property_03-1920w.webp",
+        "w": 1920,
+        "h": 570,
+        "bytes": 188100
+      }
+    }
+  },
+  "property/property_04.jpg": {
+    "folder": "property",
+    "orig_w": 924,
+    "orig_h": 960,
+    "variants": {
+      "640": {
+        "path": "assets/webp/property/property_04-640w.webp",
+        "w": 640,
+        "h": 665,
+        "bytes": 54586
+      },
+      "1200": {
+        "path": "assets/webp/property/property_04-1200w.webp",
+        "w": 924,
+        "h": 960,
+        "bytes": 107066
+      }
+    }
+  },
+  "property/property_06.jpg": {
+    "folder": "property",
+    "orig_w": 720,
+    "orig_h": 960,
+    "variants": {
+      "640": {
+        "path": "assets/webp/property/property_06-640w.webp",
+        "w": 640,
+        "h": 853,
+        "bytes": 71654
+      },
+      "1200": {
+        "path": "assets/webp/property/property_06-1200w.webp",
+        "w": 720,
+        "h": 960,
+        "bytes": 96310
+      }
+    }
+  },
+  "property/property_08.jpg": {
+    "folder": "property",
+    "orig_w": 960,
+    "orig_h": 648,
+    "variants": {
+      "640": {
+        "path": "assets/webp/property/property_08-640w.webp",
+        "w": 640,
+        "h": 432,
+        "bytes": 23028
+      },
+      "1200": {
+        "path": "assets/webp/property/property_08-1200w.webp",
+        "w": 960,
+        "h": 648,
+        "bytes": 47000
+      }
+    }
+  },
+  "property/property_09.jpg": {
+    "folder": "property",
+    "orig_w": 960,
+    "orig_h": 640,
+    "variants": {
+      "640": {
+        "path": "assets/webp/property/property_09-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 62966
+      },
+      "1200": {
+        "path": "assets/webp/property/property_09-1200w.webp",
+        "w": 960,
+        "h": 640,
+        "bytes": 125582
+      }
+    }
+  },
+  "property/property_10.jpg": {
+    "folder": "property",
+    "orig_w": 960,
+    "orig_h": 640,
+    "variants": {
+      "640": {
+        "path": "assets/webp/property/property_10-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 52604
+      },
+      "1200": {
+        "path": "assets/webp/property/property_10-1200w.webp",
+        "w": 960,
+        "h": 640,
+        "bytes": 107956
+      }
+    }
+  },
+  "rooms-orange/rooms-orange_01.jpg": {
+    "folder": "rooms-orange",
+    "orig_w": 2048,
+    "orig_h": 1366,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-orange/rooms-orange_01-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 21854
+      },
+      "1200": {
+        "path": "assets/webp/rooms-orange/rooms-orange_01-1200w.webp",
+        "w": 1200,
+        "h": 800,
+        "bytes": 64886
+      },
+      "1920": {
+        "path": "assets/webp/rooms-orange/rooms-orange_01-1920w.webp",
+        "w": 1920,
+        "h": 1281,
+        "bytes": 128762
+      }
+    }
+  },
+  "rooms-orange/rooms-orange_02.jpg": {
+    "folder": "rooms-orange",
+    "orig_w": 1365,
+    "orig_h": 2048,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-orange/rooms-orange_02-640w.webp",
+        "w": 640,
+        "h": 960,
+        "bytes": 34536
+      },
+      "1200": {
+        "path": "assets/webp/rooms-orange/rooms-orange_02-1200w.webp",
+        "w": 1200,
+        "h": 1800,
+        "bytes": 112794
+      },
+      "1920": {
+        "path": "assets/webp/rooms-orange/rooms-orange_02-1920w.webp",
+        "w": 1365,
+        "h": 2048,
+        "bytes": 146450
+      }
+    }
+  },
+  "rooms-orange/rooms-orange_03.jpg": {
+    "folder": "rooms-orange",
+    "orig_w": 2048,
+    "orig_h": 1365,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-orange/rooms-orange_03-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 29400
+      },
+      "1200": {
+        "path": "assets/webp/rooms-orange/rooms-orange_03-1200w.webp",
+        "w": 1200,
+        "h": 800,
+        "bytes": 91970
+      },
+      "1920": {
+        "path": "assets/webp/rooms-orange/rooms-orange_03-1920w.webp",
+        "w": 1920,
+        "h": 1280,
+        "bytes": 195674
+      }
+    }
+  },
+  "rooms-orange/rooms-orange_04.jpg": {
+    "folder": "rooms-orange",
+    "orig_w": 2048,
+    "orig_h": 1365,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-orange/rooms-orange_04-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 20104
+      },
+      "1200": {
+        "path": "assets/webp/rooms-orange/rooms-orange_04-1200w.webp",
+        "w": 1200,
+        "h": 800,
+        "bytes": 63830
+      },
+      "1920": {
+        "path": "assets/webp/rooms-orange/rooms-orange_04-1920w.webp",
+        "w": 1920,
+        "h": 1280,
+        "bytes": 132702
+      }
+    }
+  },
+  "rooms-orange/rooms-orange_05.jpg": {
+    "folder": "rooms-orange",
+    "orig_w": 2048,
+    "orig_h": 1365,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-orange/rooms-orange_05-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 16500
+      },
+      "1200": {
+        "path": "assets/webp/rooms-orange/rooms-orange_05-1200w.webp",
+        "w": 1200,
+        "h": 800,
+        "bytes": 49154
+      },
+      "1920": {
+        "path": "assets/webp/rooms-orange/rooms-orange_05-1920w.webp",
+        "w": 1920,
+        "h": 1280,
+        "bytes": 99920
+      }
+    }
+  },
+  "rooms-orange/rooms-orange_06.jpg": {
+    "folder": "rooms-orange",
+    "orig_w": 2048,
+    "orig_h": 1365,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-orange/rooms-orange_06-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 24760
+      },
+      "1200": {
+        "path": "assets/webp/rooms-orange/rooms-orange_06-1200w.webp",
+        "w": 1200,
+        "h": 800,
+        "bytes": 76026
+      },
+      "1920": {
+        "path": "assets/webp/rooms-orange/rooms-orange_06-1920w.webp",
+        "w": 1920,
+        "h": 1280,
+        "bytes": 161962
+      }
+    }
+  },
+  "rooms-orange/rooms-orange_07.jpg": {
+    "folder": "rooms-orange",
+    "orig_w": 2048,
+    "orig_h": 1364,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-orange/rooms-orange_07-640w.webp",
+        "w": 640,
+        "h": 426,
+        "bytes": 19890
+      },
+      "1200": {
+        "path": "assets/webp/rooms-orange/rooms-orange_07-1200w.webp",
+        "w": 1200,
+        "h": 799,
+        "bytes": 57114
+      },
+      "1920": {
+        "path": "assets/webp/rooms-orange/rooms-orange_07-1920w.webp",
+        "w": 1920,
+        "h": 1279,
+        "bytes": 110048
+      }
+    }
+  },
+  "rooms-orange/rooms-orange_08.jpg": {
+    "folder": "rooms-orange",
+    "orig_w": 640,
+    "orig_h": 960,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-orange/rooms-orange_08-640w.webp",
+        "w": 640,
+        "h": 960,
+        "bytes": 32590
+      }
+    }
+  },
+  "rooms-yellow/rooms-yellow_01.jpg": {
+    "folder": "rooms-yellow",
+    "orig_w": 2048,
+    "orig_h": 1365,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-yellow/rooms-yellow_01-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 18042
+      },
+      "1200": {
+        "path": "assets/webp/rooms-yellow/rooms-yellow_01-1200w.webp",
+        "w": 1200,
+        "h": 800,
+        "bytes": 49924
+      },
+      "1920": {
+        "path": "assets/webp/rooms-yellow/rooms-yellow_01-1920w.webp",
+        "w": 1920,
+        "h": 1280,
+        "bytes": 99814
+      }
+    }
+  },
+  "rooms-yellow/rooms-yellow_02.jpg": {
+    "folder": "rooms-yellow",
+    "orig_w": 2048,
+    "orig_h": 1365,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-yellow/rooms-yellow_02-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 23964
+      },
+      "1200": {
+        "path": "assets/webp/rooms-yellow/rooms-yellow_02-1200w.webp",
+        "w": 1200,
+        "h": 800,
+        "bytes": 68276
+      },
+      "1920": {
+        "path": "assets/webp/rooms-yellow/rooms-yellow_02-1920w.webp",
+        "w": 1920,
+        "h": 1280,
+        "bytes": 130676
+      }
+    }
+  },
+  "rooms-yellow/rooms-yellow_03.jpg": {
+    "folder": "rooms-yellow",
+    "orig_w": 960,
+    "orig_h": 640,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-yellow/rooms-yellow_03-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 16138
+      },
+      "1200": {
+        "path": "assets/webp/rooms-yellow/rooms-yellow_03-1200w.webp",
+        "w": 960,
+        "h": 640,
+        "bytes": 32718
+      }
+    }
+  },
+  "rooms-yellow/rooms-yellow_04.jpg": {
+    "folder": "rooms-yellow",
+    "orig_w": 960,
+    "orig_h": 640,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-yellow/rooms-yellow_04-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 26928
+      },
+      "1200": {
+        "path": "assets/webp/rooms-yellow/rooms-yellow_04-1200w.webp",
+        "w": 960,
+        "h": 640,
+        "bytes": 55896
+      }
+    }
+  },
+  "rooms-yellow/rooms-yellow_05.jpg": {
+    "folder": "rooms-yellow",
+    "orig_w": 960,
+    "orig_h": 640,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-yellow/rooms-yellow_05-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 22720
+      },
+      "1200": {
+        "path": "assets/webp/rooms-yellow/rooms-yellow_05-1200w.webp",
+        "w": 960,
+        "h": 640,
+        "bytes": 45946
+      }
+    }
+  },
+  "rooms-yellow/rooms-yellow_06.jpg": {
+    "folder": "rooms-yellow",
+    "orig_w": 640,
+    "orig_h": 960,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-yellow/rooms-yellow_06-640w.webp",
+        "w": 640,
+        "h": 960,
+        "bytes": 28876
+      }
+    }
+  },
+  "rooms-yellow/rooms-yellow_07.jpg": {
+    "folder": "rooms-yellow",
+    "orig_w": 640,
+    "orig_h": 960,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-yellow/rooms-yellow_07-640w.webp",
+        "w": 640,
+        "h": 960,
+        "bytes": 27174
+      }
+    }
+  },
+  "rooms-purple/rooms-purple_01.jpg": {
+    "folder": "rooms-purple",
+    "orig_w": 2048,
+    "orig_h": 1367,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-purple/rooms-purple_01-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 18184
+      },
+      "1200": {
+        "path": "assets/webp/rooms-purple/rooms-purple_01-1200w.webp",
+        "w": 1200,
+        "h": 801,
+        "bytes": 51376
+      },
+      "1920": {
+        "path": "assets/webp/rooms-purple/rooms-purple_01-1920w.webp",
+        "w": 1920,
+        "h": 1282,
+        "bytes": 103970
+      }
+    }
+  },
+  "rooms-purple/rooms-purple_02.jpg": {
+    "folder": "rooms-purple",
+    "orig_w": 2048,
+    "orig_h": 1366,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-purple/rooms-purple_02-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 24462
+      },
+      "1200": {
+        "path": "assets/webp/rooms-purple/rooms-purple_02-1200w.webp",
+        "w": 1200,
+        "h": 800,
+        "bytes": 72992
+      },
+      "1920": {
+        "path": "assets/webp/rooms-purple/rooms-purple_02-1920w.webp",
+        "w": 1920,
+        "h": 1281,
+        "bytes": 150910
+      }
+    }
+  },
+  "rooms-purple/rooms-purple_03.jpg": {
+    "folder": "rooms-purple",
+    "orig_w": 2048,
+    "orig_h": 1345,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-purple/rooms-purple_03-640w.webp",
+        "w": 640,
+        "h": 420,
+        "bytes": 23070
+      },
+      "1200": {
+        "path": "assets/webp/rooms-purple/rooms-purple_03-1200w.webp",
+        "w": 1200,
+        "h": 788,
+        "bytes": 74184
+      },
+      "1920": {
+        "path": "assets/webp/rooms-purple/rooms-purple_03-1920w.webp",
+        "w": 1920,
+        "h": 1261,
+        "bytes": 156328
+      }
+    }
+  },
+  "rooms-purple/rooms-purple_04.jpg": {
+    "folder": "rooms-purple",
+    "orig_w": 2048,
+    "orig_h": 1316,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-purple/rooms-purple_04-640w.webp",
+        "w": 640,
+        "h": 411,
+        "bytes": 16264
+      },
+      "1200": {
+        "path": "assets/webp/rooms-purple/rooms-purple_04-1200w.webp",
+        "w": 1200,
+        "h": 771,
+        "bytes": 51208
+      },
+      "1920": {
+        "path": "assets/webp/rooms-purple/rooms-purple_04-1920w.webp",
+        "w": 1920,
+        "h": 1234,
+        "bytes": 101448
+      }
+    }
+  },
+  "rooms-purple/rooms-purple_05.jpg": {
+    "folder": "rooms-purple",
+    "orig_w": 2048,
+    "orig_h": 1296,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-purple/rooms-purple_05-640w.webp",
+        "w": 640,
+        "h": 405,
+        "bytes": 16474
+      },
+      "1200": {
+        "path": "assets/webp/rooms-purple/rooms-purple_05-1200w.webp",
+        "w": 1200,
+        "h": 759,
+        "bytes": 46114
+      },
+      "1920": {
+        "path": "assets/webp/rooms-purple/rooms-purple_05-1920w.webp",
+        "w": 1920,
+        "h": 1215,
+        "bytes": 90730
+      }
+    }
+  },
+  "rooms-purple/rooms-purple_06.jpg": {
+    "folder": "rooms-purple",
+    "orig_w": 960,
+    "orig_h": 640,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-purple/rooms-purple_06-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 24324
+      },
+      "1200": {
+        "path": "assets/webp/rooms-purple/rooms-purple_06-1200w.webp",
+        "w": 960,
+        "h": 640,
+        "bytes": 49220
+      }
+    }
+  },
+  "rooms-green/rooms-green_01.jpg": {
+    "folder": "rooms-green",
+    "orig_w": 2048,
+    "orig_h": 1385,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-green/rooms-green_01-640w.webp",
+        "w": 640,
+        "h": 433,
+        "bytes": 27184
+      },
+      "1200": {
+        "path": "assets/webp/rooms-green/rooms-green_01-1200w.webp",
+        "w": 1200,
+        "h": 812,
+        "bytes": 79334
+      },
+      "1920": {
+        "path": "assets/webp/rooms-green/rooms-green_01-1920w.webp",
+        "w": 1920,
+        "h": 1298,
+        "bytes": 163582
+      }
+    }
+  },
+  "rooms-green/rooms-green_02.jpg": {
+    "folder": "rooms-green",
+    "orig_w": 2048,
+    "orig_h": 1365,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-green/rooms-green_02-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 18042
+      },
+      "1200": {
+        "path": "assets/webp/rooms-green/rooms-green_02-1200w.webp",
+        "w": 1200,
+        "h": 800,
+        "bytes": 53218
+      },
+      "1920": {
+        "path": "assets/webp/rooms-green/rooms-green_02-1920w.webp",
+        "w": 1920,
+        "h": 1280,
+        "bytes": 105966
+      }
+    }
+  },
+  "rooms-green/rooms-green_03.jpg": {
+    "folder": "rooms-green",
+    "orig_w": 2048,
+    "orig_h": 1365,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-green/rooms-green_03-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 25346
+      },
+      "1200": {
+        "path": "assets/webp/rooms-green/rooms-green_03-1200w.webp",
+        "w": 1200,
+        "h": 800,
+        "bytes": 79424
+      },
+      "1920": {
+        "path": "assets/webp/rooms-green/rooms-green_03-1920w.webp",
+        "w": 1920,
+        "h": 1280,
+        "bytes": 160870
+      }
+    }
+  },
+  "rooms-green/rooms-green_04.jpg": {
+    "folder": "rooms-green",
+    "orig_w": 2048,
+    "orig_h": 1365,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-green/rooms-green_04-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 9582
+      },
+      "1200": {
+        "path": "assets/webp/rooms-green/rooms-green_04-1200w.webp",
+        "w": 1200,
+        "h": 800,
+        "bytes": 33080
+      },
+      "1920": {
+        "path": "assets/webp/rooms-green/rooms-green_04-1920w.webp",
+        "w": 1920,
+        "h": 1280,
+        "bytes": 70138
+      }
+    }
+  },
+  "rooms-green/rooms-green_05.jpg": {
+    "folder": "rooms-green",
+    "orig_w": 1846,
+    "orig_h": 1231,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-green/rooms-green_05-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 25834
+      },
+      "1200": {
+        "path": "assets/webp/rooms-green/rooms-green_05-1200w.webp",
+        "w": 1200,
+        "h": 800,
+        "bytes": 87232
+      },
+      "1920": {
+        "path": "assets/webp/rooms-green/rooms-green_05-1920w.webp",
+        "w": 1846,
+        "h": 1231,
+        "bytes": 211852
+      }
+    }
+  },
+  "rooms-blue/rooms-blue_01.jpg": {
+    "folder": "rooms-blue",
+    "orig_w": 2048,
+    "orig_h": 1366,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-blue/rooms-blue_01-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 33924
+      },
+      "1200": {
+        "path": "assets/webp/rooms-blue/rooms-blue_01-1200w.webp",
+        "w": 1200,
+        "h": 800,
+        "bytes": 102166
+      },
+      "1920": {
+        "path": "assets/webp/rooms-blue/rooms-blue_01-1920w.webp",
+        "w": 1920,
+        "h": 1281,
+        "bytes": 203762
+      }
+    }
+  },
+  "rooms-blue/rooms-blue_02.jpg": {
+    "folder": "rooms-blue",
+    "orig_w": 750,
+    "orig_h": 483,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-blue/rooms-blue_02-640w.webp",
+        "w": 640,
+        "h": 412,
+        "bytes": 25554
+      },
+      "1200": {
+        "path": "assets/webp/rooms-blue/rooms-blue_02-1200w.webp",
+        "w": 750,
+        "h": 483,
+        "bytes": 41224
+      }
+    }
+  },
+  "rooms-red/rooms-red_01.jpg": {
+    "folder": "rooms-red",
+    "orig_w": 2048,
+    "orig_h": 1365,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-red/rooms-red_01-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 26358
+      },
+      "1200": {
+        "path": "assets/webp/rooms-red/rooms-red_01-1200w.webp",
+        "w": 1200,
+        "h": 800,
+        "bytes": 92738
+      },
+      "1920": {
+        "path": "assets/webp/rooms-red/rooms-red_01-1920w.webp",
+        "w": 1920,
+        "h": 1280,
+        "bytes": 205712
+      }
+    }
+  },
+  "rooms-red/rooms-red_02.jpg": {
+    "folder": "rooms-red",
+    "orig_w": 960,
+    "orig_h": 960,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-red/rooms-red_02-640w.webp",
+        "w": 640,
+        "h": 640,
+        "bytes": 29090
+      },
+      "1200": {
+        "path": "assets/webp/rooms-red/rooms-red_02-1200w.webp",
+        "w": 960,
+        "h": 960,
+        "bytes": 62782
+      }
+    }
+  },
+  "rooms-red/rooms-red_03.jpg": {
+    "folder": "rooms-red",
+    "orig_w": 960,
+    "orig_h": 960,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-red/rooms-red_03-640w.webp",
+        "w": 640,
+        "h": 640,
+        "bytes": 22240
+      },
+      "1200": {
+        "path": "assets/webp/rooms-red/rooms-red_03-1200w.webp",
+        "w": 960,
+        "h": 960,
+        "bytes": 46568
+      }
+    }
+  },
+  "rooms-red/rooms-red_04.jpg": {
+    "folder": "rooms-red",
+    "orig_w": 960,
+    "orig_h": 958,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-red/rooms-red_04-640w.webp",
+        "w": 640,
+        "h": 639,
+        "bytes": 30704
+      },
+      "1200": {
+        "path": "assets/webp/rooms-red/rooms-red_04-1200w.webp",
+        "w": 960,
+        "h": 958,
+        "bytes": 69748
+      }
+    }
+  },
+  "rooms-red/rooms-red_05.jpg": {
+    "folder": "rooms-red",
+    "orig_w": 960,
+    "orig_h": 958,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-red/rooms-red_05-640w.webp",
+        "w": 640,
+        "h": 639,
+        "bytes": 27004
+      },
+      "1200": {
+        "path": "assets/webp/rooms-red/rooms-red_05-1200w.webp",
+        "w": 960,
+        "h": 958,
+        "bytes": 58370
+      }
+    }
+  },
+  "rooms-red/rooms-red_06.jpg": {
+    "folder": "rooms-red",
+    "orig_w": 960,
+    "orig_h": 640,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-red/rooms-red_06-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 17130
+      },
+      "1200": {
+        "path": "assets/webp/rooms-red/rooms-red_06-1200w.webp",
+        "w": 960,
+        "h": 640,
+        "bytes": 35148
+      }
+    }
+  },
+  "rooms-red/rooms-red_07.jpg": {
+    "folder": "rooms-red",
+    "orig_w": 960,
+    "orig_h": 640,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-red/rooms-red_07-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 14948
+      },
+      "1200": {
+        "path": "assets/webp/rooms-red/rooms-red_07-1200w.webp",
+        "w": 960,
+        "h": 640,
+        "bytes": 29736
+      }
+    }
+  },
+  "rooms-red/rooms-red_08.jpg": {
+    "folder": "rooms-red",
+    "orig_w": 960,
+    "orig_h": 640,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-red/rooms-red_08-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 22138
+      },
+      "1200": {
+        "path": "assets/webp/rooms-red/rooms-red_08-1200w.webp",
+        "w": 960,
+        "h": 640,
+        "bytes": 45038
+      }
+    }
+  },
+  "rooms-red/rooms-red_09.jpg": {
+    "folder": "rooms-red",
+    "orig_w": 960,
+    "orig_h": 640,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-red/rooms-red_09-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 20788
+      },
+      "1200": {
+        "path": "assets/webp/rooms-red/rooms-red_09-1200w.webp",
+        "w": 960,
+        "h": 640,
+        "bytes": 42254
+      }
+    }
+  },
+  "rooms-red/rooms-red_10.jpg": {
+    "folder": "rooms-red",
+    "orig_w": 960,
+    "orig_h": 638,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-red/rooms-red_10-640w.webp",
+        "w": 640,
+        "h": 425,
+        "bytes": 14632
+      },
+      "1200": {
+        "path": "assets/webp/rooms-red/rooms-red_10-1200w.webp",
+        "w": 960,
+        "h": 638,
+        "bytes": 29862
+      }
+    }
+  },
+  "gallery/gallery_01.jpg": {
+    "folder": "gallery",
+    "orig_w": 2048,
+    "orig_h": 1372,
+    "variants": {
+      "640": {
+        "path": "assets/webp/gallery/gallery_01-640w.webp",
+        "w": 640,
+        "h": 429,
+        "bytes": 24316
+      },
+      "1200": {
+        "path": "assets/webp/gallery/gallery_01-1200w.webp",
+        "w": 1200,
+        "h": 804,
+        "bytes": 74570
+      },
+      "1920": {
+        "path": "assets/webp/gallery/gallery_01-1920w.webp",
+        "w": 1920,
+        "h": 1286,
+        "bytes": 150978
+      }
+    }
+  },
+  "gallery/gallery_02.jpg": {
+    "folder": "gallery",
+    "orig_w": 2048,
+    "orig_h": 1366,
+    "variants": {
+      "640": {
+        "path": "assets/webp/gallery/gallery_02-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 14032
+      },
+      "1200": {
+        "path": "assets/webp/gallery/gallery_02-1200w.webp",
+        "w": 1200,
+        "h": 800,
+        "bytes": 40170
+      },
+      "1920": {
+        "path": "assets/webp/gallery/gallery_02-1920w.webp",
+        "w": 1920,
+        "h": 1281,
+        "bytes": 79746
+      }
+    }
+  },
+  "gallery/gallery_03.jpg": {
+    "folder": "gallery",
+    "orig_w": 2048,
+    "orig_h": 1366,
+    "variants": {
+      "640": {
+        "path": "assets/webp/gallery/gallery_03-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 21360
+      },
+      "1200": {
+        "path": "assets/webp/gallery/gallery_03-1200w.webp",
+        "w": 1200,
+        "h": 800,
+        "bytes": 63922
+      },
+      "1920": {
+        "path": "assets/webp/gallery/gallery_03-1920w.webp",
+        "w": 1920,
+        "h": 1281,
+        "bytes": 131318
+      }
+    }
+  },
+  "gallery/gallery_04.jpg": {
+    "folder": "gallery",
+    "orig_w": 2048,
+    "orig_h": 1365,
+    "variants": {
+      "640": {
+        "path": "assets/webp/gallery/gallery_04-640w.webp",
+        "w": 640,
+        "h": 427,
+        "bytes": 48730
+      },
+      "1200": {
+        "path": "assets/webp/gallery/gallery_04-1200w.webp",
+        "w": 1200,
+        "h": 800,
+        "bytes": 152164
+      },
+      "1920": {
+        "path": "assets/webp/gallery/gallery_04-1920w.webp",
+        "w": 1920,
+        "h": 1280,
+        "bytes": 306304
+      }
+    }
+  },
+  "gallery/gallery_05.jpg": {
+    "folder": "gallery",
+    "orig_w": 1440,
+    "orig_h": 1920,
+    "variants": {
+      "640": {
+        "path": "assets/webp/gallery/gallery_05-640w.webp",
+        "w": 640,
+        "h": 853,
+        "bytes": 62206
+      },
+      "1200": {
+        "path": "assets/webp/gallery/gallery_05-1200w.webp",
+        "w": 1200,
+        "h": 1600,
+        "bytes": 199778
+      },
+      "1920": {
+        "path": "assets/webp/gallery/gallery_05-1920w.webp",
+        "w": 1440,
+        "h": 1920,
+        "bytes": 270096
+      }
+    }
+  },
+  "gallery/gallery_06.jpg": {
+    "folder": "gallery",
+    "orig_w": 956,
+    "orig_h": 1276,
+    "variants": {
+      "640": {
+        "path": "assets/webp/gallery/gallery_06-640w.webp",
+        "w": 640,
+        "h": 854,
+        "bytes": 40398
+      },
+      "1200": {
+        "path": "assets/webp/gallery/gallery_06-1200w.webp",
+        "w": 956,
+        "h": 1276,
+        "bytes": 80932
+      }
+    }
+  },
+  "gallery/gallery_07.jpg": {
+    "folder": "gallery",
+    "orig_w": 956,
+    "orig_h": 1276,
+    "variants": {
+      "640": {
+        "path": "assets/webp/gallery/gallery_07-640w.webp",
+        "w": 640,
+        "h": 854,
+        "bytes": 32502
+      },
+      "1200": {
+        "path": "assets/webp/gallery/gallery_07-1200w.webp",
+        "w": 956,
+        "h": 1276,
+        "bytes": 68552
+      }
+    }
+  },
+  "gallery/gallery_08.jpg": {
+    "folder": "gallery",
+    "orig_w": 720,
+    "orig_h": 960,
+    "variants": {
+      "640": {
+        "path": "assets/webp/gallery/gallery_08-640w.webp",
+        "w": 640,
+        "h": 853,
+        "bytes": 44250
+      },
+      "1200": {
+        "path": "assets/webp/gallery/gallery_08-1200w.webp",
+        "w": 720,
+        "h": 960,
+        "bytes": 64062
+      }
+    }
+  },
+  "rooms-dorm/rooms-dorm_01.jpg": {
+    "folder": "rooms-dorm",
+    "orig_w": 1536,
+    "orig_h": 2048,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-dorm/rooms-dorm_01-640w.webp",
+        "w": 640,
+        "h": 853,
+        "bytes": 38170
+      },
+      "1200": {
+        "path": "assets/webp/rooms-dorm/rooms-dorm_01-1200w.webp",
+        "w": 1200,
+        "h": 1600,
+        "bytes": 122126
+      },
+      "1920": {
+        "path": "assets/webp/rooms-dorm/rooms-dorm_01-1920w.webp",
+        "w": 1536,
+        "h": 2048,
+        "bytes": 183694
+      }
+    }
+  },
+  "rooms-dorm/rooms-dorm_02.jpg": {
+    "folder": "rooms-dorm",
+    "orig_w": 1536,
+    "orig_h": 2048,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-dorm/rooms-dorm_02-640w.webp",
+        "w": 640,
+        "h": 853,
+        "bytes": 39004
+      },
+      "1200": {
+        "path": "assets/webp/rooms-dorm/rooms-dorm_02-1200w.webp",
+        "w": 1200,
+        "h": 1600,
+        "bytes": 121152
+      },
+      "1920": {
+        "path": "assets/webp/rooms-dorm/rooms-dorm_02-1920w.webp",
+        "w": 1536,
+        "h": 2048,
+        "bytes": 181252
+      }
+    }
+  },
+  "rooms-dorm/rooms-dorm_03.jpg": {
+    "folder": "rooms-dorm",
+    "orig_w": 2048,
+    "orig_h": 1536,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-dorm/rooms-dorm_03-640w.webp",
+        "w": 640,
+        "h": 480,
+        "bytes": 38474
+      },
+      "1200": {
+        "path": "assets/webp/rooms-dorm/rooms-dorm_03-1200w.webp",
+        "w": 1200,
+        "h": 900,
+        "bytes": 124280
+      },
+      "1920": {
+        "path": "assets/webp/rooms-dorm/rooms-dorm_03-1920w.webp",
+        "w": 1920,
+        "h": 1440,
+        "bytes": 247588
+      }
+    }
+  },
+  "rooms-dorm/rooms-dorm_04.jpg": {
+    "folder": "rooms-dorm",
+    "orig_w": 1536,
+    "orig_h": 2048,
+    "variants": {
+      "640": {
+        "path": "assets/webp/rooms-dorm/rooms-dorm_04-640w.webp",
+        "w": 640,
+        "h": 853,
+        "bytes": 29068
+      },
+      "1200": {
+        "path": "assets/webp/rooms-dorm/rooms-dorm_04-1200w.webp",
+        "w": 1200,
+        "h": 1600,
+        "bytes": 117678
+      },
+      "1920": {
+        "path": "assets/webp/rooms-dorm/rooms-dorm_04-1920w.webp",
+        "w": 1536,
+        "h": 2048,
+        "bytes": 192586
+      }
+    }
+  }
+}
