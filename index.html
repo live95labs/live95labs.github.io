@@ -192,6 +192,7 @@
 
         <!-- Neo-Win9x Studio Viewport Console -->
         <div class="matrix-console reveal" id="matrix-console">
+          <!-- Tier 1: Clean Neo-Win9x Titlebar + URL & Secondary Tools -->
           <div class="console-bar">
             <div class="console-left">
               <div class="url-bar">
@@ -201,15 +202,37 @@
             </div>
 
             <div class="console-controls">
-              <div class="vp-group" role="group" aria-label="Viewport width">
-                <button class="vp-btn active" data-vp="desktop">DESKTOP</button>
-                <button class="vp-btn" data-vp="tablet">TABLET</button>
-                <button class="vp-btn" data-vp="mobile">MOBILE</button>
-              </div>
               <button class="tool-btn" id="inspect-btn" type="button">INSPECT DNA</button>
               <button class="tool-btn" id="fullscreen-btn" type="button">EXPAND</button>
-              <a class="tool-btn" id="open-tab-link" href="https://live95labs.github.io/lyricslive95-widget/" target="_blank" rel="noopener">OPEN TAB ↗</a>
             </div>
+          </div>
+
+          <!-- Tier 2: Prominent Device Preview Deck + Open in New Tab CTA -->
+          <div class="viewport-deck" aria-label="Live responsive preview controls">
+            <div class="deck-left">
+              <span class="deck-label">TEST VIEWPORT</span>
+              <div class="vp-group" role="group" aria-label="Switch preview device size">
+                <button class="vp-btn active" type="button" data-vp="desktop">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="3" width="20" height="14"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  <span>DESKTOP</span>
+                  <small class="vp-dim">100%</small>
+                </button>
+                <button class="vp-btn" type="button" data-vp="tablet">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="2" width="16" height="20"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                  <span>TABLET</span>
+                  <small class="vp-dim">768px</small>
+                </button>
+                <button class="vp-btn" type="button" data-vp="mobile">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="6" y="2" width="12" height="20"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                  <span>MOBILE</span>
+                  <small class="vp-dim">390px</small>
+                </button>
+              </div>
+            </div>
+
+            <a class="deck-open-btn" id="open-tab-link" href="https://live95labs.github.io/lyricslive95-widget/" target="_blank" rel="noopener" data-cursor="OPEN">
+              OPEN IN NEW TAB ↗
+            </a>
           </div>
 
           <div class="console-body" id="console-body">
