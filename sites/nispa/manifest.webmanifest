@@ -1,0 +1,16 @@
+{
+  "name": "Nị Spa – Seventh Heaven Đà Nẵng",
+  "short_name": "Nị Spa",
+  "description": "Vietnamese herbal head spa (Gội đầu dưỡng sinh), therapeutic massage, gel nails & eyelash extensions near My Khe Beach, Đà Nẵng.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbf7f0",
+  "theme_color": "#df4c2c",
+  "icons": [
+    {
+      "src": "images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

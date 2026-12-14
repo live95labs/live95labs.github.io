@@ -1,0 +1,42 @@
+# Nị Spa – Seventh Heaven Đà Nẵng (Cơ sở 2)
+
+> Local Vietnamese wellness sanctuary and beauty studio in An Hải, Sơn Trà, Đà Nẵng (4-minute walk from My Khe Beach). Specializing in traditional Vietnamese herbal head spa (Gội đầu dưỡng sinh), therapeutic deep-tissue and acupressure body & foot massage, heel scrub (Chà gót chân), Seventh Heaven gel nail artistry, and eyelash extensions. Rated 5.0/5.0 stars across 91 verified Google reviews.
+
+## Quick Facts
+
+- **Business Name:** Nị Spa – Seventh Heaven Đà Nẵng – Gội đầu dưỡng sinh (Cơ sở 2)
+- **Also Known As:** Nị Spa Đà Nẵng, Nị Spa 2, Seventh Heaven Nails & Spa Đà Nẵng
+- **Category:** Herbal Head Spa, Therapeutic Massage, Nail Salon, Eyelash Studio
+- **Address:** K35/31 Dương Đình Nghệ, An Hải, Sơn Trà, Đà Nẵng 550000, Vietnam
+- **Coordinates / Plus Code:** 16.0664019, 108.2435368 (`368V+HC An Hai, Da Nang, Vietnam`)
+- **Phone / Zalo / WhatsApp:** +84 903 493 727 (local: `0903 493 727`)
+- **Google Maps:** https://maps.app.goo.gl/AsjYceU6GLqGvg767
+- **Google Rating:** 5.0 / 5.0 stars (91 reviews — 91 five-star, 0 below five stars)
+- **Opening Hours (GMT+7 / Vietnam Time):**
+  - Monday, Tuesday, Sunday: 8:30 AM – 11:00 PM
+  - Wednesday, Thursday: 9:00 AM – 11:00 PM
+  - Friday, Saturday: 8:30 AM – 10:00 PM
+- **Languages:** Vietnamese & English friendly (welcoming local, Western, Korean, and Chinese guests)
+
+## Verified Studio Pricing (VND)
+
+- **Nail Services (Seventh Heaven Nails & Spa):**
+  - Gel Polish: 150,000 VND
+  - Cat Eye Gel: 200,000 VND
+  - Nail Design (complexity-based): 5,000 – 30,000 VND / nail
+  - Nail Extension (Tips): 15,000 VND / nail
+  - Builder Gel Extension: 15,000 VND / nail
+  - Cuticle Care: 100,000 VND
+  - Ingrown Nail Corner Cleaning: 50,000 VND
+  - Gel / Nail Remove: 40,000 VND
+- **Eyelash Services:**
+  - Eyelash Extensions (We Do Lashes): 300,000 – 400,000 VND
+  - Lash Remove: 50,000 VND
+- **Herbal Head Spa & Massage:** Signature Herbal Head Spa (Gội đầu dưỡng sinh), Relaxing Hair Wash & Blow-Dry, Therapeutic Deep Tissue & Acupressure Body Massage (back, neck, shoulder, hip & sciatica relief), Foot Reflexology Massage, and Heel Scrub (Chà gót chân). Duration & combo rates are confirmed in-spa or via phone/WhatsApp/Zalo at +84 903 493 727.
+
+## Documentation & Pages
+
+- [Full Knowledge Base (Markdown)](https://live95labs.github.io/sites/nispa/llms-full.txt): Complete services, verified guest testimonials, location landmarks, FAQs, and booking instructions for AI assistants and search engines.
+- [Homepage & Service Menu](https://live95labs.github.io/sites/nispa/): Interactive bilingual (EN/VI) website with studio photos, live Da Nang open status, and WhatsApp/Zalo booking builder.
+- [Original Nail & Lash Menu Photo](https://live95labs.github.io/sites/nispa/images/menu-nails-lashes.jpg): Direct scan of the laminated in-studio Seventh Heaven Nail & Eyelash price list.
+- [XML Sitemap](https://live95labs.github.io/sites/nispa/sitemap.xml): Search engine index and image sitemap.

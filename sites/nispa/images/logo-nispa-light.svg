@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 102" fill="none" role="img" aria-label="Nị Spa">
+  <defs>
+    <linearGradient id="nispaGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7E6C4" />
+      <stop offset="55%" stop-color="#E5C58B" />
+      <stop offset="100%" stop-color="#C89B58" />
+    </linearGradient>
+    <linearGradient id="nispaButterflyGlow" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E85A34" />
+      <stop offset="60%" stop-color="#F57A4A" />
+      <stop offset="100%" stop-color="#F9B56A" />
+    </linearGradient>
+  </defs>
+
+  <path
+    d="M16 78V42C16 20 30 14 44 14C58 14 72 20 72 42V78H59V42C59 29 52 25.5 44 25.5C36 25.5 29 29 29 42V78H16Z"
+    fill="url(#nispaGold)"
+  />
+  <circle cx="94" cy="24" r="6.5" fill="url(#nispaGold)" />
+  <rect x="87.5" y="38" width="13" height="40" rx="2" fill="url(#nispaGold)" />
+  <circle cx="94" cy="89" r="5.5" fill="url(#nispaGold)" />
+
+  <path
+    d="M174 31.5C167.5 27 159.5 25 151.5 25C138.5 25 130 31.2 130 40.5C130 50.5 139.5 54 152.5 56.2C162 57.8 165.5 60 165.5 64.5C165.5 69.2 160 72.2 151 72.2C142.5 72.2 135 69.5 128.5 65.2L123.5 74.8C130.8 79.8 140.5 82.8 151.5 82.8C167 82.8 178.5 75.5 178.5 63.8C178.5 52.8 169 48.2 155 46C146 44.5 142.8 42.8 142.8 39.2C142.8 35.6 146.5 34 152.5 34C158.8 34 164.5 35.8 169.5 39.2L174 31.5Z"
+    fill="url(#nispaGold)"
+  />
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M190 41H201.5V46.2C205.5 41.8 211.5 39.2 218.5 39.2C232.2 39.2 242 48.5 242 61C242 73.5 232.2 82.8 218.5 82.8C211.5 82.8 205.8 80.2 202 76V96H190V41ZM216 50.2C208 50.2 202.2 54.8 202.2 61C202.2 67.2 208 71.8 216 71.8C224 71.8 229.8 67.2 229.8 61C229.8 54.8 224 50.2 216 50.2Z"
+    fill="url(#nispaGold)"
+  />
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M274 39.2C281 39.2 287 41.8 291 46.2V41H302.5V81H291V75.8C287 80.2 281 82.8 274 82.8C260.3 82.8 250.5 73.5 250.5 61C250.5 48.5 260.3 39.2 274 39.2ZM276.5 50.2C268.5 50.2 262.7 54.8 262.7 61C262.7 67.2 268.5 71.8 276.5 71.8C284.5 71.8 290.3 67.2 290.3 61C290.3 54.8 284.5 50.2 276.5 50.2Z"
+    fill="url(#nispaGold)"
+  />
+  <g transform="translate(274, 4) scale(0.95)">
+    <path
+      d="M13 28C5 22 2 14 4.5 9C6 6 9.5 6.5 9.8 9.2C10 11 8.4 11.8 7.5 11.4C6.5 15 9.5 20.5 15.5 25.5L13 28Z"
+      fill="url(#nispaButterflyGlow)"
+    />
+    <path
+      d="M16.5 25.5C11 19 11.5 9.5 19.5 4.8C23.5 2.4 28.2 1.8 31.2 1.2C29.8 5.2 29.8 10.5 32 14.5C34.2 18.5 28.5 23.8 22 25.2C19.8 25.7 17.8 26 16.5 25.5Z"
+      fill="url(#nispaButterflyGlow)"
+    />
+    <path
+      d="M17.5 27.5C22 26.2 28.5 25.5 34 27.2C38 28.5 42.5 31.5 45.5 33.8C40 35.8 33.5 36.2 27.8 34.2C23.2 32.6 19.5 30 17.5 27.5Z"
+      fill="url(#nispaButterflyGlow)"
+    />
+  </g>
+</svg>

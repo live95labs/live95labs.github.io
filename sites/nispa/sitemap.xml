@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://live95labs.github.io/sites/nispa/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://live95labs.github.io/sites/nispa/images/headspa-suite.jpg</image:loc>
+      <image:title>Nị Spa Herbal Head Spa (Gội Đầu Dưỡng Sinh) Suite in Da Nang</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://live95labs.github.io/sites/nispa/images/storefront-day.jpg</image:loc>
+      <image:title>Nị Spa Seventh Heaven Storefront at K35/31 Dương Đình Nghệ, Da Nang</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://live95labs.github.io/sites/nispa/images/menu-nails-lashes.jpg</image:loc>
+      <image:title>Seventh Heaven Nails and Eyelash Services Price Menu (VND)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://live95labs.github.io/sites/nispa/images/logo-wall-closeup.jpg</image:loc>
+      <image:title>Nị Spa 2 Butterfly Logo and Handcrafted Rattan Botanical Wall Art</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://live95labs.github.io/sites/nispa/images/foot-massage-chairs.jpg</image:loc>
+      <image:title>Foot Reflexology Massage Chairs at Nị Spa Da Nang</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://live95labs.github.io/sites/nispa/llms.txt</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://live95labs.github.io/sites/nispa/llms-full.txt</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>

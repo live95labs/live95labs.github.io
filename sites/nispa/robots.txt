@@ -1,0 +1,39 @@
+# Nị Spa – Seventh Heaven Đà Nẵng
+# Welcomes traditional search crawlers and AI answer engines (AEO / GEO / LLMs)
+
+User-agent: *
+Allow: /
+
+# Major AI Search & Answer Engine Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+Sitemap: https://live95labs.github.io/sites/nispa/sitemap.xml
+
+# LLM Discovery Files
+# llms.txt: https://live95labs.github.io/sites/nispa/llms.txt
+# llms-full.txt: https://live95labs.github.io/sites/nispa/llms-full.txt
