@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Sum Spa — Upscale Noir Luxury Sanctuary Design System Tokens
+   Aligned with Sum Spa's real storefront (15 Lâm Hoành, An Hải, Đà Nẵng):
+   Obsidian canvas, fluted smoked walnut, luminous champagne-amber gold lotus,
+   and coastal jade accents.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Color Palette — Obsidian, Smoked Walnut & Elevated Noir Surfaces */
+  --color-bg-canvas: #0A0908;
+  --color-bg-secondary: #110F0D;
+  --color-bg-surface: #171411;
+  --color-bg-elevated: #1C1814;
+  --color-bg-input: #12100E;
+  --color-bg-glass: rgba(10, 9, 8, 0.84);
+  --color-bg-glass-strong: rgba(14, 12, 10, 0.94);
+
+  /* Architectural Fluted Gold Hairlines & Focus Rings */
+  --color-border-subtle: rgba(226, 173, 82, 0.18);
+  --color-border-strong: rgba(226, 173, 82, 0.38);
+  --color-border-focus: #E2AD52;
+
+  /* High-Contrast Typography Ink */
+  --color-ink-primary: #F5EFE6;
+  --color-ink-secondary: #BFB5A6;
+  --color-ink-muted: #8D8375;
+  --color-ink-inverse: #0E0C0A;
+
+  /* Primary Accent — Luminous Champagne-Amber Gold (Storefront Lotus & Lettering) */
+  --color-accent: #E2AD52;
+  --color-accent-hover: #F2C572;
+  --color-accent-active: #B87E2A;
+  --color-gold-bronze: #B87E2A;
+  --color-gold-soft: #E2AD52;
+  --color-accent-tint: rgba(226, 173, 82, 0.12);
+  --color-accent-tint-strong: rgba(226, 173, 82, 0.22);
+  --color-accent-border: rgba(226, 173, 82, 0.38);
+
+  /* Secondary Accent — Coastal Jade */
+  --color-jade: #3F9A8F;
+  --color-jade-bright: #4AC3B3;
+  --color-jade-tint: rgba(63, 154, 143, 0.14);
+  --color-jade-border: rgba(63, 154, 143, 0.38);
+
+  /* Shared Scene Token Aliases (Noir-harmonized for scene.css compatibility) */
+  --color-obsidian: #0A0908;
+  --color-walnut: #110F0D;
+  --color-sand-ivory: #0A0908;
+  --color-sand-warm: #171411;
+  --color-stone-ink: #F5EFE6;
+  --color-stone-mid: #8D8375;
+  --color-coastal-teal: #3F9A8F;
+
+  /* Surfaces, Badges & Semantic Status Tokens */
+  --color-warm-pill: rgba(226, 173, 82, 0.09);
+  --color-error: #F27B72;
+  --color-error-bg: rgba(242, 123, 114, 0.12);
+  --color-error-border: rgba(242, 123, 114, 0.42);
+  --color-success: #4AC3B3;
+  --color-success-bg: rgba(63, 154, 143, 0.16);
+
+  /* Architectural Fluted Smoked-Walnut Ribbing Texture */
+  --texture-fluted-walnut: repeating-linear-gradient(
+    90deg,
+    rgba(226, 173, 82, 0.028) 0px,
+    rgba(226, 173, 82, 0.028) 1px,
+    transparent 1px,
+    transparent 14px,
+    rgba(0, 0, 0, 0.34) 14px,
+    rgba(0, 0, 0, 0.34) 18px
+  );
+
+  /* Typography Families */
+  --font-serif: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Fluid Type Scale */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+  --text-sm: clamp(0.84rem, 0.81rem + 0.16vw, 0.925rem);
+  --text-base: clamp(0.95rem, 0.92rem + 0.18vw, 1.03rem);
+  --text-md: clamp(1.05rem, 1.00rem + 0.25vw, 1.18rem);
+  --text-lg: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-xl: clamp(1.65rem, 1.42rem + 0.95vw, 2.25rem);
+  --text-2xl: clamp(2.1rem, 1.72rem + 1.6vw, 3.1rem);
+  --text-hero: clamp(2.55rem, 1.95rem + 2.65vw, 4.45rem);
+
+  /* Line Heights & Letter Spacing */
+  --leading-tight: 1.08;
+  --leading-snug: 1.24;
+  --leading-normal: 1.62;
+  --leading-relaxed: 1.75;
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.08em;
+  --tracking-eyebrow: 0.16em;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 2.5rem;
+  --space-9: 3.5rem;
+  --space-10: 5rem;
+  --space-section: clamp(3.5rem, 2.5rem + 4vw, 6.25rem);
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Shadows — Deep Obsidian Elevation & Warm Gold Ambient Glow */
+  --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.48);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.58);
+  --shadow-lg: 0 28px 68px rgba(0, 0, 0, 0.72);
+  --shadow-gold: 0 10px 28px rgba(226, 173, 82, 0.22);
+  --shadow-gold-hover: 0 14px 36px rgba(226, 173, 82, 0.32);
+  --shadow-drawer: -18px 0 56px rgba(0, 0, 0, 0.76);
+
+  /* Layout Constraints */
+  --container-max: 1240px;
+  --container-narrow: 920px;
+  --header-height: 76px;
+  --tap-target: 44px;
+
+  /* Transitions & Motion (GPU-friendly only) */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 480ms;
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-header: 40;
+  --z-mobile-nav: 45;
+  --z-backdrop: 90;
+  --z-drawer: 100;
+  --z-lightbox-backdrop: 110;
+  --z-lightbox: 120;
+}
