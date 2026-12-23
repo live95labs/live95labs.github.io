@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAZEBI — Living 2D Stories Carried on the Wind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-biome="dawn">
+  <!-- LAYER 0: Sky, Sun/Moon, Stars, Animated Clouds, Flying Animals, Distant Parallax Mountains -->
+  <canvas id="sky-world-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle organic paper grain overlay for storybook tactility -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- FLOATING HEADER BAR (Sits delicately inside the living sky) -->
+  <header class="sky-header" role="banner">
+    <a href="#scene-dawn" class="brand-mark" data-jump="0" aria-label="Kazebi Studio Home">
+      <svg class="brand-emblem" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M6 22C11 11 22 7 31 9C26 17 20 26 9 27C7.5 27.1 6.4 25.6 6 22Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M6 27C12 22 19 16 27 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="26" cy="24" r="2.2" fill="currentColor" opacity="0.75"/>
+      </svg>
+      <span class="brand-text">
+        <strong>KAZEBI</strong>
+        <small>Wind-Lit Atelier</small>
+      </span>
+    </a>
+
+    <nav class="trail-nav" aria-label="Story Chapters">
+      <button class="trail-pill is-active" data-jump="0" type="button">
+        <span class="pill-dot"></span><span>I. Dawn</span>
+      </button>
+      <button class="trail-pill" data-jump="1" type="button">
+        <span class="pill-dot"></span><span>II. Craft</span>
+      </button>
+      <button class="trail-pill" data-jump="2" type="button">
+        <span class="pill-dot"></span><span>III. Chronicles</span>
+      </button>
+      <button class="trail-pill" data-jump="3" type="button">
+        <span class="pill-dot"></span><span>IV. Starlight</span>
+      </button>
+      <button class="trail-pill" data-jump="4" type="button">
+        <span class="pill-dot"></span><span>V. Lighthouse</span>
+      </button>
+    </nav>
+
+    <div class="sky-controls">
+      <button id="gust-btn" class="icon-pill" type="button" title="Summon a breeze (G)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 8h10a3 3 0 1 0-3-3"/>
+          <path d="M3 13h15a3 3 0 1 1-3 3"/>
+          <path d="M3 18h8"/>
+        </svg>
+        <span>Breeze</span>
+      </button>
+      <button id="audio-btn" class="icon-pill" type="button" aria-pressed="false" title="Toggle ambient wind & chimes">
+        <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+        <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path d="M19 5a10 10 0 0 1 0 14"/>
+        </svg>
+        <span class="audio-label">Sound Off</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- LAYER 1: CINEMATIC SIDE-SCROLLING STORYBOOK VIEWPORT -->
+  <main id="viewport" class="story-viewport" role="main">
+    <div id="horizontal-track" class="horizontal-track">
+
+      <!-- ============================================================
+           SCENE 1: DAWN MEADOW — HERO OVERTURE
+           ============================================================ -->
+      <section id="scene-dawn" class="scene scene-dawn" data-scene="0" aria-label="Chapter 1: Dawn Meadow">
+        <div class="scene-inner hero-layout">
+          <div class="hero-copy reveal-group">
+            <p class="handwritten-note">Chapter I &middot; The Morning Breeze</p>
+            <h1 class="hero-title">
+              Worlds that <em>breathe</em>,<br />
+              drift, and wander.
+            </h1>
+            <p class="hero-subtitle">
+              Welcome to <strong>Kazebi</strong> — an independent 2D animation &amp; interactive
+              storytelling atelier crafting living landscapes, wind-swept folklore,
+              and playful web journeys.
+            </p>
+            <div class="hero-actions">
+              <button class="btn-primary" data-jump="1" type="button">
+                <span>Begin the Walk</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10h12M11 5l5 5-5 5"/>
+                </svg>
+              </button>
+              <button class="btn-ghost" id="hero-crane-btn" type="button">
+                Release a Paper Crane
+              </button>
+            </div>
+          </div>
+
+          <aside class="hero-medallion float-slow" aria-label="Ambient Field Telemetry">
+            <div class="medallion-ring">
+              <svg class="medallion-compass" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+                <circle cx="110" cy="110" r="98" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="4 6"/>
+                <circle cx="110" cy="110" r="76" stroke="currentColor" stroke-opacity="0.16"/>
+                <path d="M110 18v14M110 188v14M18 110h14M188 110h14" stroke="currentColor" stroke-opacity="0.35" stroke-linecap="round"/>
+              </svg>
+              <div class="medallion-content">
+                <span class="medallion-label">CURRENT WIND</span>
+                <strong id="wind-readout" class="medallion-value">Gentle East</strong>
+                <span class="medallion-sub">Click anywhere to stir the leaves</span>
+              </div>
+            </div>
+            <div class="scroll-hint">
+              <span class="scroll-hint-arrow">&larr; Scroll or drag right &rarr;</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCENE 2: WHISPERING ORCHARD — PHILOSOPHY & CRAFT
+           ============================================================ -->
+      <section id="scene-craft" class="scene scene-craft" data-scene="1" aria-label="Chapter 2: The Whispering Orchard">
+        <div class="scene-inner craft-layout">
+          <div class="section-intro reveal-group">
+            <p class="handwritten-note">Chapter II &middot; The Whispering Orchard</p>
+            <h2 class="section-title">Motion with <em>breath</em>,<br />never just pixels.</h2>
+            <p class="section-lead">
+              Every page we paint behaves like an open meadow — skies drift overhead,
+              leaves answer the breeze, and creatures hurry past along the horizon.
+            </p>
+            <div class="stat-ribbons">
+              <div class="stat-pill">
+                <strong>60 fps</strong>
+                <span>Procedural 2D Canvas</span>
+              </div>
+              <div class="stat-pill">
+                <strong>5 Biomes</strong>
+                <span>Living Time-of-Day</span>
+              </div>
+              <div class="stat-pill">
+                <strong>100%</strong>
+                <span>Hand-Tuned Physics</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pillar-stagger">
+            <article class="story-card float-card" data-tilt style="--delay: 0s">
+              <div class="card-string" aria-hidden="true"></div>
+              <div class="card-emblem">
+                <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 26c6-12 16-16 24-14-3 10-10 17-20 18"/>
+                  <path d="M10 30c5-5 11-10 18-13"/>
+                </svg>
+              </div>
+              <span class="card-index">01 / ATMOSPHERE</span>
+              <h3>Living Weather</h3>
+              <p>
+                Clouds gather and tint with the sun's arc while real-time wind waves bend
+                every tiny tree and carry shed petals across the viewport.
+              </p>
+            </article>
+
+            <article class="story-card float-card is-offset" data-tilt style="--delay: 0.15s">
+              <div class="card-string" aria-hidden="true"></div>
+              <div class="card-emblem">
+                <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 24c4-7 10-9 15-5 4-4 9-3 12 2"/>
+                  <path d="M12 27c2-3 5-4 8-2"/>
+                  <circle cx="29" cy="14" r="3"/>
+                </svg>
+              </div>
+              <span class="card-index">02 / WILDLIFE</span>
+              <h3>Curious Companions</h3>
+              <p>
+                Foxes, hares, deer, and wheeling flocks inhabit the header and ground —
+                bounding naturally over every hill contour as you travel.
+              </p>
+            </article>
+
+            <article class="story-card float-card" data-tilt style="--delay: 0.3s">
+              <div class="card-string" aria-hidden="true"></div>
+              <div class="card-emblem">
+                <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="8" y="10" width="24" height="20" rx="4"/>
+                  <path d="M16 16l9 4-9 4v-8z"/>
+                </svg>
+              </div>
+              <span class="card-index">03 / CINEMA</span>
+              <h3>Side-Scrolling Stage</h3>
+              <p>
+                Horizontal chapters replace static vertical stacks with a seamless diorama
+                where content glides between sky and meadow like film cells.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCENE 3: LANTERN VALLEY — FEATURED CHRONICLES
+           ============================================================ -->
+      <section id="scene-chronicles" class="scene scene-chronicles" data-scene="2" aria-label="Chapter 3: Lantern Valley">
+        <div class="scene-inner chronicles-layout">
+          <div class="chronicles-header reveal-group">
+            <div>
+              <p class="handwritten-note">Chapter III &middot; Golden Hour in Lantern Valley</p>
+              <h2 class="section-title">Featured <em>Chronicles</em></h2>
+            </div>
+            <p class="chronicles-caption">
+              Interactive stories, miniature worlds, and animated web films crafted in our atelier.
+              Select any lantern frame to peek inside.
+            </p>
+          </div>
+
+          <div class="diorama-row">
+            <article class="diorama-card" data-chronicle="lantern-express" tabindex="0" role="button" aria-label="Open The Paper Lantern Express chronicle">
+              <div class="diorama-art art-lantern">
+                <img src="assets/chronicle_lantern.jpg" alt="Hand-painted vintage train crossing a stone viaduct above sunset clouds" loading="lazy" />
+                <span class="diorama-tag">Interactive Short &middot; 2026</span>
+              </div>
+              <div class="diorama-body">
+                <h3>The Paper Lantern Express</h3>
+                <p>A twilight railway journey across cloud bridges where every passenger carries a forgotten wish.</p>
+                <span class="diorama-link">Open Storyboard &rarr;</span>
+              </div>
+            </article>
+
+            <article class="diorama-card" data-chronicle="foxglove-rain" tabindex="0" role="button" aria-label="Open Foxglove and Rain chronicle">
+              <div class="diorama-art art-foxglove">
+                <img src="assets/chronicle_foxglove.jpg" alt="Hand-painted orange fox sheltering under a golden paper umbrella among foxgloves" loading="lazy" />
+                <span class="diorama-tag">Web Folklore &middot; 2026</span>
+              </div>
+              <div class="diorama-body">
+                <h3>Foxglove &amp; Monsoon</h3>
+                <p>An audio-reactive botanical fable painted in emerald watercolor, guided by a shelter-seeking fox.</p>
+                <span class="diorama-link">Open Storyboard &rarr;</span>
+              </div>
+            </article>
+
+            <article class="diorama-card" data-chronicle="cloudkeeper" tabindex="0" role="button" aria-label="Open Cloudkeeper's Almanac chronicle">
+              <div class="diorama-art art-cloud">
+                <img src="assets/chronicle_cloudkeeper.jpg" alt="Hand-painted towering cumulus clouds with floating mossy hills and paper cranes" loading="lazy" />
+                <span class="diorama-tag">Ambient Toy &middot; 2025</span>
+              </div>
+              <div class="diorama-body">
+                <h3>Cloudkeeper's Almanac</h3>
+                <p>A playful sky-sculpting sanctuary where visitors herd cumulus flocks and compose wind-chime harmonies.</p>
+                <span class="diorama-link">Open Storyboard &rarr;</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCENE 4: STARLIGHT RIDGE — PROCESS CONSTELLATION
+           ============================================================ -->
+      <section id="scene-starlight" class="scene scene-starlight" data-scene="3" aria-label="Chapter 4: Starlight Ridge">
+        <div class="scene-inner starlight-layout">
+          <div class="starlight-intro reveal-group">
+            <p class="handwritten-note">Chapter IV &middot; Under Starlight Ridge</p>
+            <h2 class="section-title">How a quiet sketch<br />becomes a <em>living world</em>.</h2>
+            <p class="section-lead">
+              Follow the firefly trail through our four-step studio craft. Hover or tap
+              any star node to illuminate the notes behind the curtain.
+            </p>
+          </div>
+
+          <div class="constellation-track" role="list">
+            <svg class="constellation-line" viewBox="0 0 900 120" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M60 72 C200 18, 310 108, 450 56 C590 8, 720 96, 840 44" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 7" stroke-opacity="0.45"/>
+            </svg>
+
+            <div class="star-node" role="listitem" tabindex="0">
+              <span class="star-beacon"><i></i></span>
+              <span class="star-step">I. Seed</span>
+              <h3>Paper &amp; Wind Study</h3>
+              <p>We begin with ink silhouettes, color scripts across five skies, and rhythm sketches of how wind moves.</p>
+            </div>
+
+            <div class="star-node is-high" role="listitem" tabindex="0">
+              <span class="star-beacon"><i></i></span>
+              <span class="star-step">II. Layer</span>
+              <h3>Parallax &amp; Depth</h3>
+              <p>Sky, mountains, storytelling stage, and foreground flora are separated into harmonic motion planes.</p>
+            </div>
+
+            <div class="star-node" role="listitem" tabindex="0">
+              <span class="star-beacon"><i></i></span>
+              <span class="star-step">III. Pulse</span>
+              <h3>Procedural Wildlife</h3>
+              <p>Creatures, flapping wings, swaying canopies, and drifting particles run natively at 60fps in lightweight code.</p>
+            </div>
+
+            <div class="star-node is-high" role="listitem" tabindex="0">
+              <span class="star-beacon"><i></i></span>
+              <span class="star-step">IV. Bloom</span>
+              <h3>Tactile Delight</h3>
+              <p>Gentle sound chimes, cursor breezes, and interactive keepsakes invite visitors to linger and play.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCENE 5: THE WINDMILL LIGHTHOUSE — CONTACT / PAPER CRANE
+           ============================================================ -->
+      <section id="scene-lighthouse" class="scene scene-lighthouse" data-scene="4" aria-label="Chapter 5: The Windmill Lighthouse">
+        <div class="scene-inner lighthouse-layout">
+          <div class="lighthouse-copy reveal-group">
+            <p class="handwritten-note">Chapter V &middot; The Windmill Lighthouse</p>
+            <h2 class="section-title">Fold a note &amp; send it<br />into the <em>breeze</em>.</h2>
+            <p class="section-lead">
+              Dreaming up an illustrated brand world, interactive launch film, or whimsical
+              product showcase? Release a paper crane toward our atelier.
+            </p>
+            <div class="signpost-links">
+              <a href="#scene-dawn" class="signpost-chip" data-jump="0">&larr; Return to Dawn</a>
+              <span class="signpost-chip is-static">atelier@kazebi.world</span>
+              <span class="signpost-chip is-static">Kyoto &middot; Remote Everywhere</span>
+            </div>
+          </div>
+
+          <form id="crane-form" class="crane-card" novalidate>
+            <div class="crane-card-head">
+              <span class="wax-seal" aria-hidden="true">&#10022;</span>
+              <div>
+                <h3>Dispatch a Paper Crane</h3>
+                <p>Submit to watch your crane take flight across the sky.</p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <label>
+                <span>Your Name</span>
+                <input type="text" name="name" placeholder="Hana Miyazaki" required />
+              </label>
+              <label>
+                <span>Journey Type</span>
+                <select name="kind">
+                  <option value="Interactive World">Interactive World</option>
+                  <option value="Animated Brand Story">Animated Brand Story</option>
+                  <option value="Playful Product Launch">Playful Product Launch</option>
+                  <option value="Just Saying Hello">Just Saying Hello</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field-full">
+              <span>Message Carried on the Wind</span>
+              <textarea name="message" rows="3" placeholder="Tell us about the atmosphere, creatures, or story you'd love to bring to life..." required></textarea>
+            </label>
+
+            <div class="crane-card-footer">
+              <span id="crane-status" class="crane-status" role="status" aria-live="polite"></span>
+              <button type="submit" class="btn-primary">
+                <span>Fold &amp; Release Crane</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 2L11 13"/>
+                  <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- LAYER 2: LIVING GROUND FOOTER — Wind-Blown Tiny Trees, Grass, Running Animals, Tumbling Leaves & Fireflies -->
+  <canvas id="ground-world-canvas" aria-hidden="true"></canvas>
+
+  <!-- COMPACT TRAIL PROGRESS COMPASS (Floats cleanly right above the ground) -->
+  <aside class="trail-hud" aria-label="Journey Progress">
+    <button id="prev-scene" class="hud-arrow" type="button" aria-label="Previous chapter">&larr;</button>
+    <div class="hud-track" aria-hidden="true">
+      <div id="hud-fill" class="hud-fill"></div>
+      <span id="hud-traveler" class="hud-traveler"></span>
+    </div>
+    <span id="biome-label" class="hud-biome">Dawn Meadow</span>
+    <button id="next-scene" class="hud-arrow" type="button" aria-label="Next chapter">&rarr;</button>
+  </aside>
+
+  <!-- CHRONICLE STORYBOARD MODAL -->
+  <div id="chronicle-modal" class="chronicle-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-sheet">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close chronicle">&times;</button>
+      <p id="modal-tag" class="handwritten-note"></p>
+      <h2 id="modal-title" class="modal-title"></h2>
+      <p id="modal-summary" class="modal-summary"></p>
+      <div id="modal-meta" class="modal-meta"></div>
+      <div class="modal-actions">
+        <button class="btn-primary" type="button" id="modal-crane-btn">Send a Wish Crane</button>
+        <button class="btn-ghost" type="button" data-close-modal>Back to Valley</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
